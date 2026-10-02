@@ -1,0 +1,85 @@
+\newcommand{\RNum}[1]{\uppercase\expandafter{\romannumeral #1\relax}}
+\PassOptionsToPackage{dvipsnames}{xcolor}
+
+\documentclass[10pt,a4paper]{altacv}
+
+% Page layout
+\geometry{left=1.4cm,right=1.4cm,marginparwidth=0cm,marginparsep=0cm,top=1.0cm,bottom=1.0cm,footskip=2\baselineskip}
+
+% Font
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[default]{lato}
+
+% Colours
+\definecolor{Black}{HTML}{000000}
+\definecolor{SlateGrey}{HTML}{2E2E2E}
+\definecolor{LightGrey}{HTML}{444444}
+\colorlet{heading}{Black}
+\colorlet{accent}{Black}
+\colorlet{emphasis}{SlateGrey}
+\colorlet{body}{LightGrey}
+
+% Markers
+\renewcommand{\itemmarker}{{\small\textbullet}}
+\renewcommand{\ratingmarker}{\faCircle}
+
+% Tighten vertical spacing so all roles fit on two pages
+\setlist{leftmargin=*,labelsep=0.5em,nosep,itemsep=0.12\baselineskip,after=\vskip0.12\baselineskip}
+\setlist[itemize]{label=\itemmarker}
+\renewcommand{\divider}{\textcolor{body!50}{\hdashrule{\linewidth}{0.6pt}{0.5ex}}\medskip}
+
+\addbibresource{sample.bib}
+
+\usepackage[colorlinks]{hyperref}
+\hypersetup{
+    pdftitle={Alireza_Toghiani_Resume},
+    linkcolor={black},
+    citecolor={black},
+    urlcolor={black},
+    anchorcolor={black},
+    filecolor={black}
+}
+
+% ─────────────────────────────────────────
+\begin{document}
+
+\name{Alireza Toghiani}
+\tagline{Senior iOS Engineer}
+\personalinfo{
+    \location{Montreal, Canada}
+    \phone{(+1) removed}
+    \email{alireza.toghiani@icloud.com}
+    \printinfo{\linkedinsymbol}{\href{https://www.linkedin.com/in/alireza12t}{linkedin.com/in/alireza12t}}
+    \printinfo{\githubsymbol}{\href{https://github.com/alireza12t}{github.com/alireza12t}}
+}
+
+\begin{fullwidth}
+\makecvheader
+\end{fullwidth}
+
+% Page 1 sidebar is attached to the Summary heading; the page 2 sidebar is
+% queued here and injected at the top of the next page by \afterpage.
+\cvsection{Summary}
+\input{sections/summary}
+
+\input{sidebars/skills}
+
+\cvsection{Experience}
+\input{sections/exp_ziffdavis}
+\vspace{3pt}\divider\vspace{1pt}
+\input{sections/exp_indie}
+\vspace{3pt}\divider\vspace{1pt}
+\input{sections/exp_vinmeet}
+\clearpage
+\input{sections/exp_sfl}
+\vspace{3pt}\divider\vspace{1pt}
+\input{sections/exp_mesh}
+\vspace{3pt}\divider\vspace{1pt}
+\input{sections/exp_hamrahe}
+\vspace{3pt}\divider\vspace{1pt}
+\input{sections/exp_carpino}
+
+\input{ats/bottom}
+
+\end{document}
