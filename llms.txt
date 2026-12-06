@@ -2,7 +2,7 @@
 
 > Alireza Toghiani is a senior iOS engineer in Montreal, Canada. He builds and ships his own SwiftUI apps and shares app building and endurance sport (running, marathon, HYROX) online as DevMvRick.
 
-- Works on iOS at Everyday Health Group (Ziff Davis). Before that he led the iOS team at EBCOM, an 8M-user app.
+- Worked on iOS at Everyday Health Group (Ziff Davis) from June 2024 to November 2026. Before that he led the iOS team at EBCOM, an 8M-user app.
 - Silver medal in Mobile App Development at WorldSkills Asia 2021.
 - Endurance athlete and runner. Ran his first marathon in Toronto in May 2026. Next challenge: a first HYROX race in Vancouver on December 19, 2026.
 
