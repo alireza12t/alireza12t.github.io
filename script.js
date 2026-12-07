@@ -44,6 +44,9 @@ const translations = {
         oss_rebuilds_intro: 'Free, open source, runs on your device.',
         oss_brands_title: 'Features I built for brands',
         oss_brands_intro: 'Features their apps are missing. Not affiliated.',
+        oss_tools_title: 'Tools I built for my own work',
+        oss_tools_intro: 'Free for non-commercial use.',
+        oss_tool: 'Tool for',
         oss_alt: 'Free alternative to',
         oss_and: 'and',
         oss_missing: 'Missing feature',
@@ -135,6 +138,9 @@ const translations = {
         oss_rebuilds_intro: 'Gratuit, open source, tout sur votre appareil.',
         oss_brands_title: 'Des fonctionnalit\u00E9s cr\u00E9\u00E9es pour des marques',
         oss_brands_intro: 'Des fonctionnalit\u00E9s qui manquent \u00E0 leurs apps. Sans lien avec ces marques.',
+        oss_tools_title: 'Des outils faits pour mon propre travail',
+        oss_tools_intro: 'Gratuit pour un usage non commercial.',
+        oss_tool: 'Outil pour',
         oss_alt: 'Alternative gratuite \u00E0',
         oss_and: 'et',
         oss_missing: 'Fonctionnalit\u00E9 manquante',
@@ -226,6 +232,9 @@ const translations = {
         oss_rebuilds_intro: 'رایگان، متن‌باز، روی دستگاه خودتان.',
         oss_brands_title: 'قابلیت‌هایی که برای برندها ساختم',
         oss_brands_intro: 'قابلیت‌هایی که اپ‌هایشان ندارد. وابسته به این برندها نیستم.',
+        oss_tools_title: 'ابزارهایی که برای کار خودم ساختم',
+        oss_tools_intro: 'رایگان برای استفادهٔ غیرتجاری.',
+        oss_tool: 'ابزار برای',
         oss_alt: 'جایگزین رایگان برای',
         oss_and: 'و',
         oss_missing: 'قابلیت جاافتاده',
@@ -610,6 +619,21 @@ const OPEN_SOURCE = [
             video: 'https://www.youtube.com/watch?v=9wmyV0hV_Lw',
         },
     },
+    {
+        group: 'tool',
+        name: 'Foldline',
+        audience: 'Claude Code, Codex and Cursor',
+        pitch: 'Render HTML canvas animations to MP4, fast, on a Mac.',
+        description: 'Hardware H.264 through WebCodecs in headless Chrome, plus an MCP server so AI coding agents can make films with 66 code-made styles.',
+        platforms: ['Mac', 'npm', 'MCP'],
+        accent: '#6B4FD8',
+        image: { src: 'https://alireza12t.github.io/foldline/foldline/social-preview.png', w: 1280, h: 640, alt: 'Foldline: HTML canvas to MP4, fast, on a Mac' },
+        links: {
+            demo: 'https://alireza12t.github.io/foldline/',
+            code: 'https://github.com/alireza12t/foldline',
+            video: 'https://www.youtube.com/watch?v=VWgjNfQqT7k',
+        },
+    },
 ];
 
 (function renderOpenSource() {
@@ -623,6 +647,7 @@ const OPEN_SOURCE = [
     const GROUPS = [
         { id: 'rebuild', title: ['oss_rebuilds_title', 'Free versions of paid apps'], intro: ['oss_rebuilds_intro', 'Free, open source, runs on your device.'] },
         { id: 'brand', title: ['oss_brands_title', 'Features I built for brands'], intro: ['oss_brands_intro', 'Features their apps are missing. Not affiliated.'] },
+        { id: 'tool', title: ['oss_tools_title', 'Tools I built for my own work'], intro: ['oss_tools_intro', 'Free for non-commercial use.'] },
     ];
     const LINKS = [
         ['demo', 'oss_demo', 'Demo', 'fas fa-play'],
@@ -631,7 +656,9 @@ const OPEN_SOURCE = [
         ['short', 'oss_short', 'Short', 'fas fa-mobile-screen'],
     ];
 
-    const eyebrow = item => item.group === 'brand'
+    const eyebrow = item => item.group === 'tool'
+        ? `<p class="app-eyebrow">${label('oss_tool', 'Tool for')} ${esc(item.audience)}</p>`
+        : item.group === 'brand'
         ? `<p class="app-eyebrow">${label('oss_missing', 'Missing feature')} · ${esc(item.brand)}</p>`
         : `<p class="app-eyebrow">${label('oss_alt', 'Free alternative to')} ${item.replaces.map(esc).join(` ${label('oss_and', 'and')} `)}</p>`;
 

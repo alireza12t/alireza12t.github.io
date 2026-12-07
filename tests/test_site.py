@@ -325,11 +325,13 @@ def test_open_source_items_have_required_fields():
         assert name, f"item without a name:\n{item[:120]}"
         name = name.group(1)
         group = re.search(r"group: '(\w+)'", item)
-        assert group and group.group(1) in ("rebuild", "brand"), f"{name}: group must be 'rebuild' or 'brand'"
+        assert group and group.group(1) in ("rebuild", "brand", "tool"), f"{name}: group must be 'rebuild', 'brand' or 'tool'"
         for field in ("pitch", "description", "platforms", "accent"):
             assert re.search(rf"\b{field}:", item), f"{name}: missing {field}"
         if group.group(1) == "rebuild":
             assert re.search(r"replaces: \['", item), f"{name}: say which paid apps it replaces"
+        elif group.group(1) == "tool":
+            assert re.search(r"audience: '", item), f"{name}: say who the tool is for"
         else:
             assert re.search(r"brand: '", item), f"{name}: say which brand it's for"
         urls = re.findall(r"(?:demo|code|video|short): '([^']+)'", item)
