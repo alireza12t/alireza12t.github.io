@@ -79,7 +79,7 @@ Booking is the one part with a server. It's a small AWS Lambda in Python, with D
 python3 -m http.server 8000
 ```
 
-Then open `http://localhost:8000`. The booking server only answers the live site, so open times don't load locally.
+Then open `http://localhost:8000`. The booking server only answers the live site, so a local copy shows every open hour, taken or not, and can't book.
 
 ## Change something
 
