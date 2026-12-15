@@ -52,7 +52,7 @@ Booking is the one part with a server. It's a small AWS Lambda in Python, with D
 | About | `about.html` |
 | Contact | `contact.html` |
 | Book a call | `booking.html` |
-| Running | `personal/index.html` |
+| Personal | `personal/index.html` |
 | Link list for social profiles | `links/index.html` |
 | Not found | `404.html` |
 | MonFrigo app site, on the same design | `MonFrigo/` |

@@ -8,7 +8,7 @@ Two-page, single-column (ATS-friendly) résumé, built with the [AltaCV](https:/
 pdflatex -interaction=nonstopmode main.tex
 ```
 
-Built PDFs live in `pdf/` (Montreal and Vancouver versions; only the header location differs). The site serves `../Alireza_Toghiani_Resume.pdf` (Montreal) for the "Download Résumé" button.
+The site serves `../Alireza_Toghiani_Resume.pdf` for the résumé button.
 
 ## Structure
 
