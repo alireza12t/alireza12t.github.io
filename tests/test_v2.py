@@ -117,3 +117,12 @@ def test_fonts_come_from_this_site():
     for sheet in ("styles.css", "MonFrigo/assets/style.css"):
         fonts = re.findall(r"url\('([^']+\.woff2)'\)", read(sheet))
         assert fonts and all(((ROOT / sheet).parent / f).resolve().is_file() for f in fonts), sheet
+
+
+def test_no_phone_number_on_the_site():
+    """The phone number is private: no tel: links, no telephone in the structured data."""
+    for path in ROOT.rglob("*.html"):
+        if ".venv" in path.parts:
+            continue
+        text = path.read_text(encoding="utf-8")
+        assert 'href="tel:' not in text and '"telephone"' not in text, path
