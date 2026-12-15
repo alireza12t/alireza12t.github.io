@@ -4,73 +4,60 @@ The look of [alireza12t.github.io](https://alireza12t.github.io), version 2. The
 
 ## Idea
 
-The colours come from the Ganjineh app icon, which is drawn like a Persian carpet: carpet red, deep blue, white and a little gold. Red says hello, blue holds the work, white is for reading. The flower from the icon is the logo.
+Yellow and black, the colours of Sepahan. Yellow opens the page and closes it, black holds the work, white is for reading. A light touch from the team's kits runs through it: a few faint diagonal strokes in the corners and a thin double trim line. No crest and no club logos. Keep it quiet, and never put a stroke behind text.
 
-The top of the home page shows the three things on offer in one picture: a website, an automation and an app, joined by a single gold line. Everything in it is real. The site is MonFrigo's, the app is Ganjineh, and the steps are what the booking page does.
+The top of the home page shows the three things on offer in one picture: a website, an automation and an app, joined by a single line. Everything in it is real. The site is MonFrigo's, the app is Ganjineh, and the steps are what the booking page does.
+
+## Logo
+
+An A whose crossbar is one long diagonal stroke, the same stroke as in the corners. Yellow on a black tile, or black on a yellow tile in dark mode. The files are `images/v2/icon.svg` for the browser tab and `images/v2/apple-touch-icon.png` for the phone home screen. The share picture, `images/og-card-v2.png`, is the dark home page at 1200 by 630.
 
 ## Colour
 
-### Light
+| Name | Variable | Light | Dark | Use |
+| --- | --- | --- | --- | --- |
+| Yellow | `--yellow` | `#FFCE00` | `#FFCE00` | Main colour, highlights, strokes on black |
+| Page top | `--field` | `#FFCE00` | `#0A0A0A` | Page tops and contact |
+| Black | `--deep` | `#111111` | `#0A0A0A` | Apps section and footer |
+| Button | `--act` | `#111111` | `#FFCE00` | Main buttons, the chosen day |
+| Background | `--bg` | `#FFFFFF` | `#161616` | Reading |
+| Text | `--text` | `#141414` | `#F4F4F4` | Reading |
+| Quiet text | `--muted` | `#595959` | `#B5B5B5` | Dates and small notes |
+| Rule | `--line` | `#DEDEDE` | `#383838` | Dividers |
+| Panel | `--panel` | `#F2F2F2` | `#242424` | Open days, empty picture frames |
+| Link | `--link` | `#141414` | `#FFCE00` | Links, always underlined |
+| Error | `--error` | `#B3261E` | `#FF9A90` | Form errors only |
 
-| Name | Variable | Value | Use |
-| --- | --- | --- | --- |
-| Carpet red | `--red`, `--field` | `#B3222E` | Page tops, contact, main accent |
-| Deep red | `--red-deep` | `#911823` | Pressed and hover red |
-| Carpet blue | `--blue`, `--deep` | `#16224D` | Apps section, footer, outlines |
-| Gold | `--gold` | `#F0B440` | The line in the top picture, the flower, focus ring on colour |
-| White | `--bg` | `#FFFFFF` | Reading background |
-| Ink | `--text` | `#16203F` | Text |
-| Quiet ink | `--muted` | `#535B77` | Dates and small notes |
-| Rule | `--line` | `#D9DCE8` | Dividers |
-| Panel | `--panel` | `#F1F2F8` | Open days in the calendar, empty picture frames |
-| Link red | `--link` | `#A51C28` | Links on white |
-
-### Dark
-
-| Variable | Value |
-| --- | --- |
-| `--field` | `#7F1520` |
-| `--deep` | `#070B20` |
-| `--bg` | `#0D1330` |
-| `--text` | `#EEF0FA` |
-| `--muted` | `#B1B8D3` |
-| `--line` | `#2B3561` |
-| `--panel` | `#161F45` |
-| `--link` | `#FF9C98` |
-
-### App cards
-
-| Card | Light | Dark |
-| --- | --- | --- |
-| Featured app | `#2B4390` | `#1F3276` |
-| Other apps | `#26346A` | `#151E46` |
-
-Gold is never text on white. It doesn't have enough contrast.
+Yellow is never text on white, because it can't be read. On white it's a highlight behind black text.
 
 ## Type
 
 - **Archivo** (variable) for everything in English and French. Headings are weight 800 at 112% width, body is 400 at normal width.
 - **Vazirmatn** for Persian.
+- Both files are in `fonts/` and load from this site. They're free under the SIL Open Font License, and only hold Latin and Arabic letters to stay small.
 - Body is 17px. Nothing readable goes under 16px, except the small labels inside the top picture.
 - Headings scale with the screen: page title 33 to 52px, section title 30 to 46px, item title 21 to 26px.
 
 ## Layout
 
 - Content is at most 1240px wide, with 20px or 5% at the sides.
-- Corners are 14px on cards and pictures, 10px on buttons.
+- Corners are 18px on cards and pictures. Buttons and the menu bar are fully round.
 - Everything you can tap is at least 44px tall.
 - Lists such as jobs and services are rows with a thin rule, not boxes. Boxes are only for apps.
 
 ## A touch of glass
 
-Liquid Glass is used in four small places, and only on top of colour:
+Liquid Glass is used on these parts, and nowhere else:
 
 1. The menu bar
-2. The open time buttons on the home page
+2. The open times and the second button on page tops
 3. The automation steps in the top picture
-4. The rows on the links page
+4. The app cards
+5. The rows on the links page
 
-Each one is a light fill, a bright top edge and a thin inner outline. The menu bar also blurs what is behind it, and turns solid when the visitor asks for less transparency. Text blocks, cards and whole sections are never glass.
+Each one has a see-through fill, a blur that makes the colour behind it stronger, a bright top edge and a soft shine from the corner. Glass only shows when something is behind it, so each piece sits over the strokes, the line or the page as it scrolls. Main buttons are solid, so the most important action is always the clearest thing on the screen.
+
+The fill is never weaker than 54% in light or 66% in dark. Under that, text can get lost over the wrong background. Glass turns solid when the visitor asks for less transparency.
 
 ## Motion
 

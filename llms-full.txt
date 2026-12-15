@@ -1,6 +1,6 @@
 # Alireza Toghiani (DevMvRick)
 
-> Alireza Toghiani is a freelance app, website and automation developer in Canada, and a senior iOS engineer with 7+ years of shipped apps. Open for freelance work now. Works remotely, in English and Persian.
+> Alireza Toghiani is a freelance app, website and automation developer in Canada, and a senior software engineer (iOS) with 7+ years of shipped apps. Open for freelance work now, and looking for a full-time role as a Senior Software Engineer (iOS), in Canada or remote. Works remotely, in English and Persian.
 
 - Hire for: iPhone, iPad, Mac and Apple Watch apps in SwiftUI, websites, and automation workflows
 - Book a 30 minute Google Meet call: https://alireza12t.github.io/booking.html
@@ -37,8 +37,9 @@ Yes, the booking page itself. It checks a calendar, makes the Google Meet link a
 ## Proof
 
 - Led the iOS team at EBCOM, on an app with 8 million users
-- Senior iOS engineer at Everyday Health Group from June 2024 to November 2026
-- Built VIN.Meet alone for a client, from architecture to the App Store: 14 modules, 55+ screens, real-time chat, Stripe and Apple Pay
+- Building independent apps since 2026: MonFrigo and Ganjineh, both live on the App Store
+- Senior iOS engineer at Ziff Davis, Everyday Health Group, from June 2024 to November 2026
+- Built the first version of VIN.Meet alone for a client, from architecture to the App Store: 14 modules, 55+ screens, real-time chat, Stripe and Apple Pay
 - Silver medal in Mobile App Development at WorldSkills Asia 2021
 - Master of Information Systems Security, Concordia University
 
@@ -48,35 +49,43 @@ Yes, the booking page itself. It checks a calendar, makes the Google Meet link a
 - [MonFrigo](https://alireza12t.github.io/MonFrigo/): fridge tracker for iPhone and iPad that warns you before food expires, in English and French
 - [VIN.Meet](https://vinmeet.io): social sports networking app for iPhone, client work
 
-## Open source
+## Code on GitHub
 
-- [Foldline](https://github.com/alireza12t/foldline): MCP server that renders HTML canvas animations to MP4 on a Mac
-- [Thinstream](https://github.com/alireza12t/thinstream): listen mode for YouTube as a browser extension
+- [Foldline](https://github.com/alireza12t/foldline): MCP server that renders HTML canvas animations to MP4 on a Mac, free for noncommercial use
+- [Thinstream](https://github.com/alireza12t/thinstream): listen mode for YouTube as a browser extension, free for noncommercial use
 - [SeatSight](https://github.com/alireza12t/seatsight): see a cinema screen from your seat in 3D, on the web and iOS
 
 ## Experience
 
-### Everyday Health Group
+### My own apps
 
-Senior iOS Engineer. Jun 2024 to Nov 2026. Montreal, QC (remote).
+Founder and iOS developer. 2026 to now. Canada.
+
+- MonFrigo, live on the App Store: designed, built and shipped alone. It's a fridge tracker in English and French that warns you before food expires, with local storage, optional iCloud sync and recipe ideas.
+- Ganjineh, live on the App Store: a Persian poetry app built on the Ganjoor API, made alone in SwiftUI for iPhone, iPad, Mac and Apple Watch, with widgets, an offline library and iCloud sync.
+- I do the whole job on both: what to build, the architecture, App Store review and release, and user feedback.
+
+### Ziff Davis, Everyday Health Group
+
+Senior iOS Engineer. Jun 2024 to Nov 2026. Montreal, Canada (remote).
 
 - Led a personalized checklist feature from start to finish. It reads task patterns and pregnancy phase to suggest what to do next, with background processing, and shipped on schedule.
 - Launched the Community tab for international locales, which raised daily active users outside the US by 5%.
-- Fixed high impact bugs across a multi-million user base and raised crash-free sessions by 0.2%.
+- Found and fixed crashes as part of the regular work on the app.
 - Extended a custom HTML pipeline that turns article content into native UIKit views.
 
 ### VIN.Meet
 
 Senior iOS Engineer, contract. Oct 2023 to Dec 2025. Dubai, UAE (remote).
 
-- Built and shipped a social sports networking app to the App Store alone: 14 modules and 55+ screens, from architecture to release.
+- Built the first version of a social sports networking app alone and shipped it to the App Store: 14 modules and 55+ screens, from architecture to release.
 - Made SwiftUI, MVVM and async/await the standard in a mixed UIKit and RxSwift codebase with 7 coordinators.
 - Wrote the Alamofire networking layer, with token injection and automatic session refresh.
 - Integrated Socket.IO chat, Stripe and Apple Pay, HealthKit, and Firebase and AppsFlyer analytics with deep links.
 
 ### Savoir-faire Linux
 
-Senior iOS Engineer, part-time. Oct 2022 to Nov 2023. Montreal, QC (hybrid).
+Senior iOS Engineer, part-time. Oct 2022 to Nov 2023. Montreal, Canada.
 
 - Built a unit test suite for the critical parts of the app, which cut manual testing time by 20%.
 - Moved legacy Objective-C modules to Swift without changing how they behave.
@@ -87,27 +96,19 @@ Senior iOS Engineer, part-time. Oct 2022 to Nov 2023. Montreal, QC (hybrid).
 
 Senior iOS Engineer, freelance. Mar 2022 to Oct 2022. Remote.
 
-- Improved the Firebase crash-free rate by 20% within 90 days.
-- Built new features that made the app easier to move around.
+- Improved the Firebase crash-free rate by 20% within 90 days on a healthcare app for clinicians.
+- Shipped navigation and workflow improvements to the same app, from requirements to delivery.
 - Worked directly with clinicians to turn their workflows into mobile features.
 
 ### EBCOM
 
-iOS Team Leader. Apr 2020 to Jul 2022. Tehran, Iran.
+iOS Team Lead. Apr 2020 to Jul 2022. Tehran, Iran.
 
 - Led the iOS team on a consumer app with 8 million users, promoted from engineer to lead within 9 months. EBCOM is a subsidiary of IR-MCI, Iran's largest mobile operator.
-- Raised KPI conversion by 1.7% with product and design, through in-app experiments.
+- Designed and delivered a wallet SDK that lets partner apps take payments inside them.
+- Raised a key conversion KPI by 1.7% by redesigning core screens with product, design and the analytics team.
 - Made the team 20% faster with a custom network layer built on RxSwift and Alamofire.
-- Cut 20 minutes from every deployment with an automated Fastlane and Match release pipeline.
-- Led and taught a team of three iOS developers.
-
-### Boonoob
-
-Junior iOS Engineer, freelance. Aug 2020 to Jan 2021. Remote.
-
-- Built the in-app chat with MessageKit, which raised retention by 15%.
-- Wrote a Coordinator class that standardized navigation for the iOS team.
-- Designed the animated onboarding and in-app tutorials.
+- Built custom interfaces with Core Graphics and Core Animation: path animations, interactive charts and onboarding.
 
 ### Carpino
 
@@ -115,12 +116,6 @@ Junior iOS Engineer, internship. Sep 2019 to Mar 2020. Tehran, Iran.
 
 - Built adaptive Auto Layout screens with smooth animation for the passenger app of Iran's third largest ride-hailing platform.
 - Moved similar view controllers into a shared base class, which sped the team up by 10%.
-
-### ICAN Engineering Group
-
-Computer Network Technician. Jul 2017 to Aug 2019. Tehran, Iran.
-
-- Set up networks for client infrastructure projects.
 
 ## Skills
 
@@ -136,7 +131,7 @@ Computer Network Technician. Jul 2017 to Aug 2019. Tehran, Iran.
 
 ## Pages
 
-- [Work](https://alireza12t.github.io/projects.html): apps, open source and other projects
+- [Work](https://alireza12t.github.io/projects.html): apps, code on GitHub and other projects
 - [Experience](https://alireza12t.github.io/experience.html): jobs, skills, education and awards
 - [About](https://alireza12t.github.io/about.html)
 - [Contact](https://alireza12t.github.io/contact.html)

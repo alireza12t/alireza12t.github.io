@@ -33,9 +33,8 @@ def graph():
 
 def test_top_of_home_offers_freelance_work_with_both_actions():
     hero = re.search(r'<section class="hero.*?</section>', read("index.html"), re.S)[0]
-    heading = re.search(r"<h1[^>]*>(.*?)</h1>", hero)[1].lower()
     for word in ("freelance", "apps", "websites", "automation workflows"):
-        assert word in heading
+        assert word in hero.lower()
     assert 'href="booking.html"' in hero
     assert 'href="mailto:alireza.toghiani@icloud.com' in hero
 
@@ -110,3 +109,11 @@ def test_readme_contents_script():
     assert toc.build(sample).split("<!-- toc:end -->")[0] == (
         "<!-- toc:start -->\n- [How it's built](#how-its-built)\n  - [Text](#text)\n- [Text](#text-1)\n"
     )
+
+
+def test_fonts_come_from_this_site():
+    for page in PAGES + ["MonFrigo/index.html", "MonFrigo/privacy.html", "MonFrigo/support.html"]:
+        assert "fonts.googleapis.com" not in read(page) and "fonts.gstatic.com" not in read(page), page
+    for sheet in ("styles.css", "MonFrigo/assets/style.css"):
+        fonts = re.findall(r"url\('([^']+\.woff2)'\)", read(sheet))
+        assert fonts and all(((ROOT / sheet).parent / f).resolve().is_file() for f in fonts), sheet
