@@ -1,10 +1,10 @@
 # alireza12t.github.io
 
-The website of Alireza Toghiani, a senior iOS engineer in Canada who is open for freelance work: apps, websites and automation workflows.
+The website of Alireza Toghiani, a senior software engineer (iOS) in Canada who is open to full-time roles and freelance work: apps, websites and automation workflows.
 
 [Visit the site](https://alireza12t.github.io) · [Book a call](https://alireza12t.github.io/booking.html) · [Email](mailto:alireza.toghiani@icloud.com)
 
-![The top of the site: open for freelance work, with a website, an automation and an app joined by a gold line](images/og-card-v2.png)
+![The top of the site in black and yellow, with a website, an automation and an app joined by a line](images/og-card-v2.png)
 
 ## Contents
 
@@ -16,7 +16,7 @@ The website of Alireza Toghiani, a senior iOS engineer in Canada who is open for
 - [Run it on your computer](#run-it-on-your-computer)
 - [Change something](#change-something)
   - [Text](#text)
-  - [Apps and open source](#apps-and-open-source)
+  - [Apps and GitHub projects](#apps-and-github-projects)
   - [Styles and scripts](#styles-and-scripts)
   - [Open hours](#open-hours)
 - [Design](#design)
@@ -32,7 +32,7 @@ The website of Alireza Toghiani, a senior iOS engineer in Canada who is open for
 
 - Says what I can build, and shows real work for each service
 - Takes bookings for a 30 minute Google Meet call, with open times in the visitor's own time zone
-- Shows my apps, open source projects, experience and running
+- Shows my apps, projects with code on GitHub, experience and running
 - Reads in English, French and Persian, in light and dark mode
 - Gives search engines and AI assistants clear facts to work with
 
@@ -55,7 +55,7 @@ Booking is the one part with a server. It's a small AWS Lambda in Python, with D
 | Running | `personal/index.html` |
 | Link list for social profiles | `links/index.html` |
 | Not found | `404.html` |
-| MonFrigo app site | `MonFrigo/` |
+| MonFrigo app site, on the same design | `MonFrigo/` |
 
 `skills.html`, `education.html` and `achievements.html` only forward to the experience page, so old links keep working.
 
@@ -64,8 +64,9 @@ Booking is the one part with a server. It's a small AWS Lambda in Python, with D
 | Path | What's in it |
 | --- | --- |
 | `styles.css` | All the styles for the pages above |
-| `script.js` | Translations, theme and language, the apps and open source lists |
+| `script.js` | Translations, theme and language, the apps and GitHub projects lists |
 | `booking.js` | Open times on the home page and the booking page |
+| `fonts/` | Archivo and Vazirmatn, served from this site |
 | `images/` | Pictures, app icons and screenshots |
 | `lambda/` | The booking server and its tests |
 | `scripts/` | Calendar sync, holidays and the README contents |
@@ -87,7 +88,7 @@ Then open `http://localhost:8000`. The booking server only answers the live site
 
 Every piece of text has a key, such as `hero_title`. Change it in the page's HTML for English, and in the `translations` block in `script.js` for all three languages. A test fails if a language is missing a key.
 
-### Apps and open source
+### Apps and GitHub projects
 
 Add one object to `APPS` or `OPEN_SOURCE` in `script.js`. The comments above each list explain the fields.
 
@@ -101,16 +102,16 @@ Edit `weeklyAvailability` in `availabilities.json`. To block days off, run the *
 
 ## Design
 
-The colours come from the Ganjineh app icon, which is drawn like a Persian carpet.
+Yellow and black, with white for reading and a touch of Liquid Glass.
 
 | | Light | Dark | Use |
 | --- | --- | --- | --- |
-| Red | `#B3222E` | `#7F1520` | Page tops and contact |
-| Blue | `#16224D` | `#070B20` | Apps and footer |
-| Gold | `#F0B440` | `#F0B440` | Small accents |
-| Background | `#FFFFFF` | `#0D1330` | Reading |
-| Text | `#16203F` | `#EEF0FA` | Reading |
-| Links | `#A51C28` | `#FF9C98` | Links |
+| Page tops | `#FFCE00` | `#0A0A0A` | Page tops and contact |
+| Black | `#111111` | `#0A0A0A` | Apps and footer |
+| Buttons | `#111111` | `#FFCE00` | Main buttons |
+| Background | `#FFFFFF` | `#161616` | Reading |
+| Text | `#141414` | `#F4F4F4` | Reading |
+| Links | `#141414` | `#FFCE00` | Links, always underlined |
 
 Type is Archivo, with Vazirmatn for Persian. Type sizes, spacing, the glass rules and the writing rules are in [DESIGN.md](DESIGN.md).
 
@@ -119,7 +120,7 @@ Type is Archivo, with Vazirmatn for Persian. Type sizes, spacing, the glass rule
 - `llms.txt` is a short summary for AI assistants, and `llms-full.txt` has the full services, experience and answers to common questions.
 - The home page has structured data for the person, the freelance services and the booking link.
 - `robots.txt` lets every crawler in, AI ones included.
-- `sitemap.xml` lists the pages that should be found.
+- `sitemap.xml` lists the pages that should be found. `trips/` and `unfold-studio.html` are marked noindex, because they aren't for visitors.
 
 When a job, a service or the location changes, update the two `llms` files with the page.
 
