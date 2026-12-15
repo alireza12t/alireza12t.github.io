@@ -57,17 +57,9 @@ Yes, the booking page itself. It checks a calendar, makes the Google Meet link a
 
 ## Experience
 
-### My own apps
-
-Founder and iOS developer. 2026 to now. Canada.
-
-- MonFrigo, live on the App Store: designed, built and shipped alone. It's a fridge tracker in English and French that warns you before food expires, with local storage, optional iCloud sync and recipe ideas.
-- Ganjineh, live on the App Store: a Persian poetry app built on the Ganjoor API, made alone in SwiftUI for iPhone, iPad, Mac and Apple Watch, with widgets, an offline library and iCloud sync.
-- I do the whole job on both: what to build, the architecture, App Store review and release, and user feedback.
-
 ### Ziff Davis, Everyday Health Group
 
-Senior iOS Engineer. Jun 2024 to Nov 2026. Montreal, Canada (remote).
+Senior iOS Engineer. Jun 2024 to Nov 2026. Canada (remote).
 
 - Led a personalized checklist feature from start to finish. It reads task patterns and pregnancy phase to suggest what to do next, with background processing, and shipped on schedule.
 - Launched the Community tab for international locales, which raised daily active users outside the US by 5%.
@@ -85,7 +77,7 @@ Senior iOS Engineer, contract. Oct 2023 to Dec 2025. Dubai, UAE (remote).
 
 ### Savoir-faire Linux
 
-Senior iOS Engineer, part-time. Oct 2022 to Nov 2023. Montreal, Canada.
+Senior iOS Engineer, part-time. Oct 2022 to Nov 2023. Canada.
 
 - Built a unit test suite for the critical parts of the app, which cut manual testing time by 20%.
 - Moved legacy Objective-C modules to Swift without changing how they behave.
@@ -148,4 +140,4 @@ Junior iOS Engineer, internship. Sep 2019 to Mar 2020. Tehran, Iran.
 
 ## Optional
 
-- [Running](https://alireza12t.github.io/personal/): runs with MISFITRUNCLUB. First marathon in Toronto in May 2026. Next is a first HYROX race in Vancouver on December 19, 2026.
+- [Personal](https://alireza12t.github.io/personal/): runs with MISFITRUNCLUB. First marathon in Toronto in May 2026. Next is a first HYROX race in Vancouver on December 19, 2026.
