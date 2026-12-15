@@ -1,0 +1,28 @@
+name: Update README contents
+
+# Keeps the table of contents in README.md in step with its headings.
+on:
+  push:
+    paths: [README.md]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: readme-toc-${{ github.ref }}
+
+jobs:
+  toc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/readme_toc.py
+      - name: Commit if it changed
+        run: |
+          git diff --quiet README.md && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "docs: update README contents [skip ci]" README.md
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"

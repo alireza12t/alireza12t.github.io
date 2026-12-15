@@ -1,27 +1,56 @@
 # Alireza Toghiani (DevMvRick)
 
-> Alireza Toghiani is a senior iOS engineer in Montreal, Canada. He builds and ships his own SwiftUI apps and shares app building and endurance sport (running, marathon, HYROX) online as DevMvRick.
+> Alireza Toghiani is a freelance app, website and automation developer in Canada, and a senior software engineer (iOS) with 7+ years of shipped apps. Open for freelance work now, and looking for a full-time role as a Senior Software Engineer (iOS), in Canada or remote. Works remotely, in English and Persian.
 
-- Worked on iOS at Everyday Health Group (Ziff Davis) from June 2024 to November 2026. Before that he led the iOS team at EBCOM, an 8M-user app.
-- Silver medal in Mobile App Development at WorldSkills Asia 2021.
-- Endurance athlete and runner. Ran his first marathon in Toronto in May 2026. Next challenge: a first HYROX race in Vancouver on December 19, 2026.
+- Hire for: iPhone, iPad, Mac and Apple Watch apps in SwiftUI, websites, and automation workflows
+- Book a 30 minute Google Meet call: https://alireza12t.github.io/booking.html
+- Email: alireza.toghiani@icloud.com
+- Full details in one file: https://alireza12t.github.io/llms-full.txt
+
+## Services
+
+- [App development](https://alireza12t.github.io/#services): iPhone, iPad, Mac and Apple Watch apps in SwiftUI, from the first screen to the App Store, or joining an app that already exists
+- [Websites](https://alireza12t.github.io/#services): fast sites that read well on a phone and sell, explain or take bookings, in more than one language if needed
+- [Automation workflows](https://alireza12t.github.io/#services): connecting the tools a business already uses, for bookings, reports, alerts, files and posts
+
+## Proof
+
+- Led the iOS team at EBCOM, on an app with 8 million users
+- Building independent apps since 2026: MonFrigo and Ganjineh, both live on the App Store
+- Senior iOS engineer at Ziff Davis, Everyday Health Group, from June 2024 to November 2026
+- Built the first version of VIN.Meet alone for a client, from architecture to the App Store: 14 modules, 55+ screens, real-time chat, Stripe and Apple Pay
+- Silver medal in Mobile App Development at WorldSkills Asia 2021
+- Master of Information Systems Security, Concordia University
 
 ## Apps
 
-- [MonFrigo](https://alireza12t.github.io/MonFrigo/): fridge tracker for iPhone that warns you before food expires, in English and French
-- [Ganjineh](https://ganjinehparsi.com): Persian poetry for iPhone, iPad, Mac and Apple Watch
+- [Ganjineh](https://ganjinehparsi.com): classical Persian poetry for iPhone, iPad, Mac and Apple Watch
+- [MonFrigo](https://alireza12t.github.io/MonFrigo/): fridge tracker for iPhone and iPad that warns you before food expires, in English and French
+- [VIN.Meet](https://vinmeet.io): social sports networking app for iPhone, client work
 
-## Open source
+## Code on GitHub
 
-- [Foldline](https://github.com/alireza12t/foldline): MCP server that renders HTML canvas animations to MP4 on a Mac
-- [Thinstream](https://github.com/alireza12t/thinstream): listen mode for YouTube as a browser extension
+- [Foldline](https://github.com/alireza12t/foldline): MCP server that renders HTML canvas animations to MP4 on a Mac, free for noncommercial use
+- [Thinstream](https://github.com/alireza12t/thinstream): listen mode for YouTube as a browser extension, free for noncommercial use
+- [SeatSight](https://github.com/alireza12t/seatsight): see a cinema screen from your seat in 3D, on the web and iOS
+
+## Pages
+
+- [Work](https://alireza12t.github.io/projects.html): apps, code on GitHub and other projects
+- [Experience](https://alireza12t.github.io/experience.html): jobs, skills, education and awards
+- [About](https://alireza12t.github.io/about.html)
+- [Contact](https://alireza12t.github.io/contact.html)
+- [Résumé (PDF)](https://alireza12t.github.io/Alireza_Toghiani_Resume.pdf)
 
 ## Profiles
 
-- [Website](https://alireza12t.github.io/): portfolio, experience and projects
 - [GitHub](https://github.com/alireza12t)
+- [LinkedIn](https://www.linkedin.com/in/alireza12t)
 - [YouTube @DevMvRick](https://www.youtube.com/@DevMvRick)
 - [Instagram @devmvrick](https://www.instagram.com/devmvrick/)
 - [X @DevMvRick](https://x.com/DevMvRick)
-- [LinkedIn](https://www.linkedin.com/in/alireza12t)
 - [Medium](https://medium.com/@devmvrick)
+
+## Optional
+
+- [Running](https://alireza12t.github.io/personal/): runs with MISFITRUNCLUB. First marathon in Toronto in May 2026. Next is a first HYROX race in Vancouver on December 19, 2026.

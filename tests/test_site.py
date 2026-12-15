@@ -293,9 +293,9 @@ def test_apps_have_required_fields():
     for app in apps:
         name = re.search(r"name: '([^']+)'", app)
         assert name, f"app without a name:\n{app[:120]}"
-        for field in ("pitch", "platforms", "accent", "appStore"):
+        for field in ("pitch", "platforms", "accent"):
             assert re.search(rf"\b{field}:", app), f"{name.group(1)}: missing {field}"
-        assert re.search(r"appStore: 'https://apps\.apple\.com/", app), f"{name.group(1)}: appStore must be an App Store URL"
+        assert "client:" in app or re.search(r"appStore: 'https://apps\.apple\.com/", app), f"{name.group(1)}: appStore must be an App Store URL"
     assert sum("featured: true" in a for a in apps) <= 1, "only one app can be featured"
 
 

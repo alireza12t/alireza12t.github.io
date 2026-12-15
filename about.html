@@ -1,116 +1,126 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="About Alireza Toghiani - Senior iOS Engineer">
-    <meta name="keywords" content="iOS Developer, Swift, SwiftUI, Mobile Development, Software Engineer">
-    <meta name="author" content="Alireza Toghiani Khorasgani">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>About | Alireza Toghiani</title>
+    <meta name="description" content="Alireza Toghiani is a senior iOS engineer in Canada who builds apps, websites and automation workflows for clients and ships his own apps.">
+    <meta name="author" content="Alireza Toghiani Khorasgani">
+    <meta name="theme-color" content="#FFCE00">
     <link rel="canonical" href="https://alireza12t.github.io/about.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Alireza Toghiani">
     <meta property="og:title" content="About | Alireza Toghiani">
-    <meta property="og:description" content="About Alireza Toghiani - Senior iOS Engineer">
+    <meta property="og:description" content="Alireza Toghiani is a senior iOS engineer in Canada who builds apps, websites and automation workflows for clients and ships his own apps.">
     <meta property="og:url" content="https://alireza12t.github.io/about.html">
-    <meta property="og:image" content="https://alireza12t.github.io/images/og-card.png">
+    <meta property="og:image" content="https://alireza12t.github.io/images/og-card-v2.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Alireza Toghiani, iOS engineer in Montreal. DevMvRick on YouTube, Instagram and X.">
+    <meta property="og:image:alt" content="Alireza Toghiani, senior software engineer (iOS) in Canada, open to full-time roles and freelance projects.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@DevMvRick">
     <meta name="twitter:creator" content="@DevMvRick">
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>(d=>{let t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.dataset.theme=t})(document.documentElement)</script>
+    <link rel="icon" href="images/v2/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="images/v2/apple-touch-icon.png">
+    <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles.css?v=20261215">
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="container">
-            <div class="nav-brand">AT</div>
-            <div class="nav-controls">
-                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
-                    <i class="fas fa-moon"></i>
-                </button>
-                <select class="lang-select" id="lang-select" aria-label="Select language">
-                    <option value="en">🇺🇸 EN</option>
-                    <option value="fr">🇫🇷 FR</option>
-                    <option value="fa">🇮🇷 FA</option>
-                </select>
-            </div>
-            <ul class="nav-menu">
-                <li><a href="index.html" data-i18n="nav_home">Home</a></li>
-                <li class="nav-dropdown nav-dropdown-active">
-                    <a href="#" class="nav-dropdown-toggle">Profile <i class="fas fa-chevron-down"></i></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="about.html" class="active-link" data-i18n="nav_about">About</a></li>
-                        <li><a href="education.html" data-i18n="nav_education">Education</a></li>
-                    </ul>
-                </li>
-                <li class="nav-dropdown">
-                    <a href="#" class="nav-dropdown-toggle">Work <i class="fas fa-chevron-down"></i></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="experience.html" data-i18n="nav_experience">Experience</a></li>
-                        <li><a href="projects.html" data-i18n="nav_projects">Projects</a></li>
-                        <li><a href="skills.html" data-i18n="nav_skills">Skills</a></li>
-                    </ul>
-                </li>
-                <li><a href="achievements.html">Recognition</a></li>
-                <li><a href="personal/">Personal</a></li>
-                <li class="nav-dropdown">
-                    <a href="#" class="nav-dropdown-toggle">Connect <i class="fas fa-chevron-down"></i></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
-                        <li><a href="booking.html" data-i18n="nav_booking">Book a Call</a></li>
-                    </ul>
-                </li>
-            </ul>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<header class="top field">
+    <div class="wrap">
+        <a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><rect class="tile" width="40" height="40" rx="9.5" fill="#111"/><g transform="translate(3 3) scale(.85)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="ink" d="M9.5 33.5L20 7.5L30.5 33.5" stroke="#FFCE00" stroke-width="5.4"/><path class="fill" d="M20 10L15.5 21L25 18Z" fill="#FFCE00"/><path class="cut" d="M4 26.3L37 12.6" stroke="#111" stroke-width="7.6" stroke-linecap="butt"/><path class="ink" d="M7 25L35 13.4" stroke="#FFCE00" stroke-width="3.4"/></g></svg><span data-i18n="name">Alireza Toghiani</span></a>
+        <nav class="menu" id="menu" aria-label="Main">
+            <a href="index.html#services" data-i18n="nav_services">Services</a>
+            <a href="projects.html" data-i18n="nav_work">Work</a>
+            <a href="about.html" aria-current="page" data-i18n="nav_about">About</a>
+            <a class="btn btn-main btn-small" href="booking.html" data-i18n="nav_booking">Book a call</a>
+        </nav>
+        <div class="tools">
+            <label class="sr" for="lang-select">Language</label>
+            <select id="lang-select">
+                <option value="en" lang="en" aria-label="English">EN</option>
+                <option value="fr" lang="fr" aria-label="Français">FR</option>
+                <option value="fa" lang="fa" aria-label="فارسی">FA</option>
+            </select>
+            <button type="button" id="theme-toggle" aria-label="Dark mode" aria-pressed="false">
+                <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M5 5l1.8 1.8M17.2 17.2L19 19M5 19l1.8-1.8M17.2 6.8L19 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+            <button type="button" class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            </button>
         </div>
-    </nav>
-
-    <!-- About Section -->
-    <div class="page-content">
-        <section id="about" class="about">
-            <div class="container">
-                <h2 class="section-title" data-i18n="about_title">About Me</h2>
-                <div class="about-content">
-                    <div class="about-text">
-                        <p data-i18n="about_p1">Senior iOS Engineer with 6+ years building and shipping production apps — from multi-million-user platforms to complete products delivered solo, end to end.</p>
-                        <p data-i18n="about_p2">Expert in Swift, SwiftUI, UIKit, and modern concurrency, with a track record of architecting MVVM/Coordinator codebases, custom networking layers, and real-time and payment integrations — leading iOS teams and taking apps from architecture through App Store release.</p>
-                        <p data-i18n="about_p3">Academic foundation in security principles and cryptographic systems from master's studies.</p>
-                    <div class="about-info">
-                            <div class="info-item">
-                                <i class="fas fa-map-marker-alt"></i>
-                                <span data-i18n="about_location">Vancouver, BC, Canada</span>
-                            </div>
-                            <div class="info-item">
-                                <i class="fas fa-graduation-cap"></i>
-                                <span data-i18n="about_degree">M.Sc. Information Systems Security, Concordia University</span>
-                            </div>
-                            <div class="info-item">
-                                <i class="fas fa-briefcase"></i>
-                                <span data-i18n="about_role">Senior iOS Engineer</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
     </div>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p data-i18n-html="footer_copyright">&copy; 2026 Alireza Toghiani Khorasgani. All rights reserved.</p>
-            <p data-i18n-html="footer_built">Built with <i class="fas fa-heart"></i> in Montreal</p>
+</header>
+<main id="main">
+<section class="head field">
+    <div class="wrap">
+        <h1 data-i18n="nav_about">About</h1>
+    </div>
+</section>
+<section class="band" id="about">
+    <div class="wrap about-grid">
+        <img src="images/v2/alireza.webp" alt="Alireza Toghiani, smiling, in green glasses and a plaid shirt" width="720" height="720" loading="lazy">
+        <div class="stack">
+            <h2 data-i18n="about_title">Who you'd be working with</h2>
+            <p class="lead" data-i18n="about_p1">I've led the iOS team on an app with 8 million users, built a client's app alone from the first line to the App Store, and I design, build and ship my own.</p>
+            <p data-i18n="about_now">Right now I'm building my own apps and projects, and I'm looking for a full-time role as a Senior Software Engineer (iOS), in Canada or remote. I take freelance work too.</p>
+            <p data-i18n="about_p2">My master's is in information systems security, from Concordia University. I won a silver medal in mobile app development at WorldSkills Asia 2021. I speak English and Persian, and a little French.</p>
         </div>
-    </footer>
-
-    <script src="script.js"></script>
+    </div>
+    <div class="wrap part">
+        <div class="section-head"><h2 data-i18n="exp_short_title">Where I've worked</h2>
+            <div class="actions"><a class="btn btn-line btn-small" href="experience.html" data-i18n="exp_all">Full experience</a><a class="btn btn-line btn-small" href="Alireza_Toghiani_Resume.pdf" download data-i18n="resume">Résumé (PDF)</a></div></div>
+        <ul class="jobs">
+            <li><strong><bdi><span data-i18n="job_own">My own apps</span></bdi></strong><span data-i18n="role_founder">Founder and iOS developer</span><span class="when" dir="ltr">2026 to now</span></li>
+            <li><strong><bdi>Ziff Davis, Everyday Health Group</bdi></strong><span data-i18n="role_senior">Senior iOS Engineer</span><span class="when" dir="ltr">2024 to 2026</span></li>
+            <li><strong><bdi>VIN.Meet</bdi></strong><span data-i18n="role_contract">Senior iOS Engineer, contract</span><span class="when" dir="ltr">2023 to 2025</span></li>
+            <li><strong><bdi>Savoir-faire Linux</bdi></strong><span data-i18n="role_part">Senior iOS Engineer, part-time</span><span class="when" dir="ltr">2022 to 2023</span></li>
+            <li><strong><bdi>Mesh AI</bdi></strong><span data-i18n="role_free">Senior iOS Engineer, freelance</span><span class="when" dir="ltr">2022</span></li>
+            <li><strong><bdi>EBCOM</bdi></strong><span data-i18n="role_lead">iOS Team Lead</span><span class="when" dir="ltr">2020 to 2022</span></li>
+        </ul>
+    </div>
+</section>
+<section class="field band" id="contact">
+    <div class="wrap contact-grid">
+        <div class="stack">
+            <h2 data-i18n="contact_title">Tell me what you need</h2>
+            <p class="lead" data-i18n="contact_lead">A call is 30 minutes on Google Meet. If you'd rather write, send a few lines about the project and when you need it.</p>
+            <div class="actions">
+                <a class="btn btn-main" href="booking.html" data-i18n="cta_book">Book a call</a>
+                <a class="btn btn-line" href="mailto:alireza.toghiani@icloud.com?subject=Freelance%20project" data-i18n="cta_email">Email me</a>
+            </div>
+        </div>
+        <dl class="reach">
+            <div><dt data-i18n="contact_email_label">Email</dt><dd><a href="mailto:alireza.toghiani@icloud.com">alireza.toghiani@icloud.com</a></dd></div>
+            <div><dt data-i18n="contact_phone_label">Phone</dt><dd><a href="tel:+15145180179"><bdi>+1 (514) 518-0179</bdi></a></dd></div>
+            <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/alireza12t" target="_blank" rel="noopener">alireza12t</a></dd></div>
+            <div><dt data-i18n="contact_hiring">Hiring a Senior Software Engineer (iOS)? I'm open to full-time roles.</dt><dd><a href="Alireza_Toghiani_Resume.pdf" download data-i18n="resume">Résumé (PDF)</a></dd></div>
+        </dl>
+    </div>
+</section>
+</main>
+<footer class="foot deep">
+    <div class="wrap">
+        <ul>
+            <li><a href="experience.html" data-i18n="nav_experience">Experience</a></li>
+            <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+            <li><a href="personal/" data-i18n="nav_personal">Running</a></li>
+            <li><a href="links/" data-i18n="nav_links">All my links</a></li>
+        </ul>
+        <ul>
+            <li><a href="https://www.youtube.com/@DevMvRick" target="_blank" rel="noopener me">YouTube</a></li>
+            <li><a href="https://www.instagram.com/devmvrick/" target="_blank" rel="noopener me">Instagram</a></li>
+            <li><a href="https://x.com/DevMvRick" target="_blank" rel="noopener me">X</a></li>
+            <li><a href="https://www.linkedin.com/in/alireza12t" target="_blank" rel="noopener me">LinkedIn</a></li>
+            <li><a href="https://github.com/alireza12t" target="_blank" rel="noopener me">GitHub</a></li>
+            <li><a href="https://medium.com/@devmvrick" target="_blank" rel="noopener me">Medium</a></li>
+        </ul>
+        <p>© 2026 <span data-i18n="name">Alireza Toghiani</span></p>
+    </div>
+</footer>
+<script src="script.js?v=20261215"></script>
 </body>
 </html>

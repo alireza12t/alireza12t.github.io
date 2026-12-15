@@ -1,0 +1,151 @@
+# Alireza Toghiani (DevMvRick)
+
+> Alireza Toghiani is a freelance app, website and automation developer in Canada, and a senior software engineer (iOS) with 7+ years of shipped apps. Open for freelance work now, and looking for a full-time role as a Senior Software Engineer (iOS), in Canada or remote. Works remotely, in English and Persian.
+
+- Hire for: iPhone, iPad, Mac and Apple Watch apps in SwiftUI, websites, and automation workflows
+- Book a 30 minute Google Meet call: https://alireza12t.github.io/booking.html
+- Email: alireza.toghiani@icloud.com
+
+## Questions people ask
+
+### What can Alireza build?
+
+Apps for iPhone, iPad, Mac and Apple Watch, websites, and automation workflows. Alireza can start from nothing or join a project that already exists.
+
+### Who is a good fit?
+
+A founder or a company that needs an app taken from the first screen to the App Store, a business that needs a site that explains, sells or takes bookings, or a team that repeats the same work every week and wants it to run by itself.
+
+### Where does Alireza work from?
+
+Canada. Past clients and employers were in Canada, the United Arab Emirates and Iran, and several of those jobs were remote.
+
+### How do you start?
+
+Book a 30 minute Google Meet call at https://alireza12t.github.io/booking.html, where the open times show in your own time zone, or write to alireza.toghiani@icloud.com with a few lines about the project and when you need it. Prices aren't listed on the site. They depend on the project.
+
+### Is there an example of the automation work?
+
+Yes, the booking page itself. It checks a calendar, makes the Google Meet link and sends the invite, and reports to Alireza if something breaks.
+
+## Services
+
+- [App development](https://alireza12t.github.io/#services): iPhone, iPad, Mac and Apple Watch apps in SwiftUI, from the first screen to the App Store, or joining an app that already exists
+- [Websites](https://alireza12t.github.io/#services): fast sites that read well on a phone and sell, explain or take bookings, in more than one language if needed
+- [Automation workflows](https://alireza12t.github.io/#services): connecting the tools a business already uses, for bookings, reports, alerts, files and posts
+
+## Proof
+
+- Led the iOS team at EBCOM, on an app with 8 million users
+- Building independent apps since 2026: MonFrigo and Ganjineh, both live on the App Store
+- Senior iOS engineer at Ziff Davis, Everyday Health Group, from June 2024 to November 2026
+- Built the first version of VIN.Meet alone for a client, from architecture to the App Store: 14 modules, 55+ screens, real-time chat, Stripe and Apple Pay
+- Silver medal in Mobile App Development at WorldSkills Asia 2021
+- Master of Information Systems Security, Concordia University
+
+## Apps
+
+- [Ganjineh](https://ganjinehparsi.com): classical Persian poetry for iPhone, iPad, Mac and Apple Watch
+- [MonFrigo](https://alireza12t.github.io/MonFrigo/): fridge tracker for iPhone and iPad that warns you before food expires, in English and French
+- [VIN.Meet](https://vinmeet.io): social sports networking app for iPhone, client work
+
+## Code on GitHub
+
+- [Foldline](https://github.com/alireza12t/foldline): MCP server that renders HTML canvas animations to MP4 on a Mac, free for noncommercial use
+- [Thinstream](https://github.com/alireza12t/thinstream): listen mode for YouTube as a browser extension, free for noncommercial use
+- [SeatSight](https://github.com/alireza12t/seatsight): see a cinema screen from your seat in 3D, on the web and iOS
+
+## Experience
+
+### My own apps
+
+Founder and iOS developer. 2026 to now. Canada.
+
+- MonFrigo, live on the App Store: designed, built and shipped alone. It's a fridge tracker in English and French that warns you before food expires, with local storage, optional iCloud sync and recipe ideas.
+- Ganjineh, live on the App Store: a Persian poetry app built on the Ganjoor API, made alone in SwiftUI for iPhone, iPad, Mac and Apple Watch, with widgets, an offline library and iCloud sync.
+- I do the whole job on both: what to build, the architecture, App Store review and release, and user feedback.
+
+### Ziff Davis, Everyday Health Group
+
+Senior iOS Engineer. Jun 2024 to Nov 2026. Montreal, Canada (remote).
+
+- Led a personalized checklist feature from start to finish. It reads task patterns and pregnancy phase to suggest what to do next, with background processing, and shipped on schedule.
+- Launched the Community tab for international locales, which raised daily active users outside the US by 5%.
+- Found and fixed crashes as part of the regular work on the app.
+- Extended a custom HTML pipeline that turns article content into native UIKit views.
+
+### VIN.Meet
+
+Senior iOS Engineer, contract. Oct 2023 to Dec 2025. Dubai, UAE (remote).
+
+- Built the first version of a social sports networking app alone and shipped it to the App Store: 14 modules and 55+ screens, from architecture to release.
+- Made SwiftUI, MVVM and async/await the standard in a mixed UIKit and RxSwift codebase with 7 coordinators.
+- Wrote the Alamofire networking layer, with token injection and automatic session refresh.
+- Integrated Socket.IO chat, Stripe and Apple Pay, HealthKit, and Firebase and AppsFlyer analytics with deep links.
+
+### Savoir-faire Linux
+
+Senior iOS Engineer, part-time. Oct 2022 to Nov 2023. Montreal, Canada.
+
+- Built a unit test suite for the critical parts of the app, which cut manual testing time by 20%.
+- Moved legacy Objective-C modules to Swift without changing how they behave.
+- Fixed memory leaks and slow screens with Instruments.
+- Contributed to the open source Jami codebase, a privacy focused communications app, with contributors across platforms.
+
+### Mesh AI
+
+Senior iOS Engineer, freelance. Mar 2022 to Oct 2022. Remote.
+
+- Improved the Firebase crash-free rate by 20% within 90 days on a healthcare app for clinicians.
+- Shipped navigation and workflow improvements to the same app, from requirements to delivery.
+- Worked directly with clinicians to turn their workflows into mobile features.
+
+### EBCOM
+
+iOS Team Lead. Apr 2020 to Jul 2022. Tehran, Iran.
+
+- Led the iOS team on a consumer app with 8 million users, promoted from engineer to lead within 9 months. EBCOM is a subsidiary of IR-MCI, Iran's largest mobile operator.
+- Designed and delivered a wallet SDK that lets partner apps take payments inside them.
+- Raised a key conversion KPI by 1.7% by redesigning core screens with product, design and the analytics team.
+- Made the team 20% faster with a custom network layer built on RxSwift and Alamofire.
+- Built custom interfaces with Core Graphics and Core Animation: path animations, interactive charts and onboarding.
+
+### Carpino
+
+Junior iOS Engineer, internship. Sep 2019 to Mar 2020. Tehran, Iran.
+
+- Built adaptive Auto Layout screens with smooth animation for the passenger app of Iran's third largest ride-hailing platform.
+- Moved similar view controllers into a shared base class, which sped the team up by 10%.
+
+## Skills
+
+- Languages and frameworks: Swift, Objective-C, SwiftUI, UIKit, Combine, Swift Concurrency, RxSwift, Core Data, MapKit
+- Tools and platforms: Xcode, Git, Fastlane, GitHub Actions, Firebase, Instruments, TestFlight, XCTest, URLSession, Alamofire, Socket.IO, REST APIs
+- Design and architecture: MVVM, MVVM-C, Clean Architecture, Coordinators, SPM modularization, UI/UX
+- Spoken languages: English (professional), Persian (native), French (basic)
+
+## Education
+
+- Master of Information Systems Security, Concordia University, 2022 to 2025
+- Bachelor's degree in computer science, Amirkabir University of Technology, 2017 to 2022
+
+## Pages
+
+- [Work](https://alireza12t.github.io/projects.html): apps, code on GitHub and other projects
+- [Experience](https://alireza12t.github.io/experience.html): jobs, skills, education and awards
+- [About](https://alireza12t.github.io/about.html)
+- [Contact](https://alireza12t.github.io/contact.html)
+- [Résumé (PDF)](https://alireza12t.github.io/Alireza_Toghiani_Resume.pdf)
+
+## Profiles
+
+- [GitHub](https://github.com/alireza12t)
+- [LinkedIn](https://www.linkedin.com/in/alireza12t)
+- [YouTube @DevMvRick](https://www.youtube.com/@DevMvRick)
+- [Instagram @devmvrick](https://www.instagram.com/devmvrick/)
+- [X @DevMvRick](https://x.com/DevMvRick)
+- [Medium](https://medium.com/@devmvrick)
+
+## Optional
+
+- [Running](https://alireza12t.github.io/personal/): runs with MISFITRUNCLUB. First marathon in Toronto in May 2026. Next is a first HYROX race in Vancouver on December 19, 2026.
