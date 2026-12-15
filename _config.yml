@@ -5,3 +5,9 @@
 # Everything else builds exactly as before.
 include:
   - .well-known
+
+# Notes for people reading the repo, not pages of the site.
+exclude:
+  - README.md
+  - DESIGN.md
+  - tests
