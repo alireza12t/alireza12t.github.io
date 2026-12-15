@@ -38,7 +38,7 @@ const translations = {
         svc_web_proof: "I built the sites for my own apps, and a 3D cinema seat demo that runs in the browser.",
         svc_app: "App development",
         svc_app_p: "iPhone, iPad, Mac and Apple Watch apps in SwiftUI, from the first screen to the App Store. I can also join an app you already have.",
-        svc_app_proof: "VIN.Meet, built solo for a client: 14 modules, 55+ screens, live chat and payments.",
+        svc_app_proof: "The first version of VIN.Meet, built solo for a client: 14 modules, 55+ screens, live chat and payments.",
         apps_title: "Apps I've shipped",
         apps_client: "Client work",
         apps_own: "My own app",
@@ -143,7 +143,7 @@ const translations = {
         hero_services: "En freelance : apps, sites web et automatisation.",
         cta_book: "Réserver un appel",
         cta_email: "M'écrire",
-        next_label: "Mes prochaines disponibilités, à votre heure",
+        next_label: "Mes prochaines disponibilités, dans votre fuseau horaire",
         next_more: "Autres heures",
         scene_label: "Un site web relié à une automatisation, reliée à une app mobile",
         flow_1: "Agenda vérifié",
@@ -152,24 +152,24 @@ const translations = {
         services_title: "Ce que je peux construire pour vous",
         svc_auto: "Automatisation",
         svc_auto_p: "Je relie les outils que vous utilisez déjà, pour que les tâches répétées chaque semaine se fassent toutes seules : réservations, rapports, alertes, fichiers, publications.",
-        svc_auto_proof: "La réservation de ce site vérifie mon agenda, crée le lien Google Meet et envoie l'invitation. Si quelque chose casse, je reçois un message.",
-        svc_auto_link: "La voir en action",
+        svc_auto_proof: "Le système de réservation de ce site vérifie mon agenda, crée le lien Google Meet et envoie l'invitation. Si quelque chose casse, je reçois un message.",
+        svc_auto_link: "Voir comment ça marche",
         svc_web: "Sites web",
         svc_web_p: "Des sites rapides, agréables sur téléphone et utiles : vendre, expliquer, prendre des réservations. En plusieurs langues au besoin.",
-        svc_web_proof: "J'ai fait les sites de mes propres apps, et une démo 3D de sièges de cinéma qui tourne dans le navigateur.",
+        svc_web_proof: "J'ai créé les sites de mes propres apps, et une démo 3D de sièges de cinéma qui tourne dans le navigateur.",
         svc_app: "Développement d'apps",
         svc_app_p: "Des apps iPhone, iPad, Mac et Apple Watch en SwiftUI, du premier écran à l'App Store. Je peux aussi rejoindre une app existante.",
-        svc_app_proof: "VIN.Meet, construite en solo pour un client : 14 modules, plus de 55 écrans, chat en direct et paiements.",
+        svc_app_proof: "La première version de VIN.Meet, construite en solo pour un client : 14 modules, plus de 55 écrans, messagerie en direct et paiements.",
         apps_title: "Les apps que j'ai livrées",
         apps_client: "Projet client",
         apps_own: "Ma propre app",
         apps_website: "Site web",
         oss_title: "Code sur GitHub",
-        oss_intro: "Des outils et fonctions gratuits que je crée et dont je partage le code.",
+        oss_intro: "Des outils et fonctionnalités gratuits que je crée et dont je partage le code.",
         oss_tool: "Outil pour",
         oss_alt: "Alternative gratuite à",
         oss_and: "et",
-        oss_missing: "Fonction manquante, sans lien avec",
+        oss_missing: "Fonctionnalité manquante, sans lien avec",
         oss_soon: "Bientôt",
         oss_demo: "Démo",
         oss_code: "Code",
@@ -213,7 +213,7 @@ const translations = {
         achievement_clean: "Nomination pour la solution la plus propre",
         volunteer_vp: "Vice-président et responsable du développement d'apps",
         volunteer_marketing: "Responsable du marketing",
-        volunteer_instructor: "Instructeur iOS",
+        volunteer_instructor: "Formateur iOS",
         contact_title: "Dites-moi ce qu'il vous faut",
         contact_lead: "Un appel dure 30 minutes sur Google Meet. Si vous préférez écrire, envoyez quelques lignes sur le projet et vos délais.",
         contact_email_label: "Courriel",
@@ -239,9 +239,9 @@ const translations = {
         booking_done_p: "L'invitation est en route vers",
         booking_meet: "Ouvrir le lien Google Meet",
         booking_again: "Réserver un autre appel",
-        booking_fail: "La réservation n'a pas fonctionné. Écrivez-moi cette heure et j'enverrai l'invitation moi-même.",
+        booking_fail: "La réservation n'a pas fonctionné. Envoyez-moi cette heure par courriel et j'enverrai l'invitation moi-même.",
         booking_fail_link: "Envoyer cette heure",
-        booking_noscript: "La réservation a besoin de JavaScript. Vous pouvez aussi m'écrire.",
+        booking_noscript: "La réservation nécessite JavaScript. Vous pouvez aussi m'écrire.",
         nf_title: "Cette page n'existe pas",
         nf_p: "Le lien est peut-être ancien. Voici de quoi retrouver votre chemin.",
     },
@@ -279,8 +279,8 @@ const translations = {
         svc_web_p: "سایت‌هایی که سریع باز می‌شوند، روی موبایل خوانا هستند و کاری انجام می‌دهند: فروش، توضیح، رزرو. اگر لازم باشد، چندزبانه.",
         svc_web_proof: "سایت اپ‌های خودم را ساخته‌ام، و یک دموی سه‌بعدی صندلی سینما که در مرورگر اجرا می‌شود.",
         svc_app: "ساخت اپ",
-        svc_app_p: "اپ آیفون، آیپد، مک و اپل واچ با SwiftUI، از اولین صفحه تا اپ استور. می‌توانم روی اپی که دارید هم کار کنم.",
-        svc_app_proof: "VIN.Meet را تنها برای یک مشتری ساختم: ۱۴ ماژول، بیش از ۵۵ صفحه، چت زنده و پرداخت.",
+        svc_app_p: "اپ‌های آیفون، آیپد، مک و اپل واچ با SwiftUI، از اولین صفحه تا اپ استور. می‌توانم روی اپی که دارید هم کار کنم.",
+        svc_app_proof: "نسخهٔ اول VIN.Meet را تنها برای یک مشتری ساختم: ۱۴ ماژول، بیش از ۵۵ صفحه، چت زنده و پرداخت.",
         apps_title: "اپ‌هایی که منتشر کرده‌ام",
         apps_client: "پروژهٔ مشتری",
         apps_own: "اپ خودم",
@@ -319,7 +319,7 @@ const translations = {
         role_part: "مهندس ارشد iOS، پاره‌وقت",
         role_free: "مهندس ارشد iOS، فریلنس",
         exp_title: "تجربهٔ کاری",
-        exp_lead: "از ۲۰۱۹ روی iOS، در اپ‌های سلامت، ورزش، مخابرات و حریم خصوصی.",
+        exp_lead: "از ۲۰۱۹ اپ iOS می‌سازم، در حوزهٔ سلامت، ورزش، مخابرات و حریم خصوصی.",
         edu_title: "تحصیلات",
         skills_title: "مهارت‌ها",
         skills_languages: "زبان‌ها و فریم‌ورک‌ها",
@@ -420,7 +420,7 @@ function applyTranslations() {
 
 // ===== Apps =====
 // To add an app, append one object. `featured: true` gives it the wide band (only one can have it);
-// `client` marks work built for someone else. Screenshots: WebP, ~600px wide, real pixel size in w/h.
+// `client` marks work built for someone else. Leave out `appStore` when the store version isn't mine any more. Screenshots: WebP, ~600px wide, real pixel size in w/h.
 const APPS = [
     {
         name: 'MonFrigo',
@@ -463,7 +463,6 @@ const APPS = [
             { src: 'images/apps/vinmeet-matching.webp', w: 600, h: 1300, alt: 'VIN.Meet AI-powered matching screen listing people to meet' },
         ],
         client: 'VIN.Meet',
-        appStore: 'https://apps.apple.com/app/id6449683352',
         website: 'https://vinmeet.io',
     },
 ];
@@ -484,7 +483,7 @@ const APPS = [
                 <p lang="en" dir="ltr">${esc(app.description)}</p>
                 <p class="platforms" lang="en" dir="ltr">${app.platforms.map(esc).join(', ')}</p>
                 <div class="actions">
-                    <a class="store" href="${esc(app.appStore)}" target="_blank" rel="noopener"><img src="images/apps/app-store-badge.svg" alt="${esc(app.name)} on the App Store" width="132" height="44"></a>
+                    ${app.appStore ? `<a class="store" href="${esc(app.appStore)}" target="_blank" rel="noopener"><img src="images/apps/app-store-badge.svg" alt="${esc(app.name)} on the App Store" width="132" height="44"></a>` : ''}
                     ${app.website ? `<a class="more-link" href="${esc(app.website)}"${external(app.website)}><span data-i18n="apps_website">${t('apps_website')}</span><span class="sr"> ${esc(app.name)}</span></a>` : ''}
                 </div>
             </div>
