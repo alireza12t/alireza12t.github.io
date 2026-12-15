@@ -1,135 +1,112 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Book a Call - Alireza Toghiani, Senior iOS Engineer">
-    <meta name="keywords" content="iOS Developer, Swift, SwiftUI, Mobile Development, Software Engineer">
-    <meta name="author" content="Alireza Toghiani Khorasgani">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Book a Call | Alireza Toghiani</title>
+    <meta name="description" content="Book a free time for a 30 minute Google Meet call with Alireza Toghiani about your app, website or automation project.">
+    <meta name="author" content="Alireza Toghiani Khorasgani">
+    <meta name="theme-color" content="#B3222E">
     <link rel="canonical" href="https://alireza12t.github.io/booking.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Alireza Toghiani">
     <meta property="og:title" content="Book a Call | Alireza Toghiani">
-    <meta property="og:description" content="Book a Call - Alireza Toghiani, Senior iOS Engineer">
+    <meta property="og:description" content="Book a free time for a 30 minute Google Meet call with Alireza Toghiani about your app, website or automation project.">
     <meta property="og:url" content="https://alireza12t.github.io/booking.html">
-    <meta property="og:image" content="https://alireza12t.github.io/images/og-card.png">
+    <meta property="og:image" content="https://alireza12t.github.io/images/og-card-v2.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Alireza Toghiani, iOS engineer in Montreal. DevMvRick on YouTube, Instagram and X.">
+    <meta property="og:image:alt" content="Alireza Toghiani, open for freelance work: apps, websites and automation workflows.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@DevMvRick">
     <meta name="twitter:creator" content="@DevMvRick">
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>(d=>{let t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.dataset.theme=t})(document.documentElement)</script>
+    <link rel="icon" href="images/v2/icon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&amp;family=Vazirmatn:wght@400..800&amp;display=swap" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="styles.css?v=20261215">
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="container">
-            <div class="nav-brand">AT</div>
-            <div class="nav-controls">
-                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
-                    <i class="fas fa-moon"></i>
-                </button>
-                <select class="lang-select" id="lang-select" aria-label="Select language">
-                    <option value="en">🇺🇸 EN</option>
-                    <option value="fr">🇫🇷 FR</option>
-                    <option value="fa">🇮🇷 FA</option>
-                </select>
-            </div>
-            <ul class="nav-menu">
-                <li><a href="index.html" data-i18n="nav_home">Home</a></li>
-                <li class="nav-dropdown">
-                    <a href="#" class="nav-dropdown-toggle">Profile <i class="fas fa-chevron-down"></i></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="about.html" data-i18n="nav_about">About</a></li>
-                        <li><a href="education.html" data-i18n="nav_education">Education</a></li>
-                    </ul>
-                </li>
-                <li class="nav-dropdown">
-                    <a href="#" class="nav-dropdown-toggle">Work <i class="fas fa-chevron-down"></i></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="experience.html" data-i18n="nav_experience">Experience</a></li>
-                        <li><a href="projects.html" data-i18n="nav_projects">Projects</a></li>
-                        <li><a href="skills.html" data-i18n="nav_skills">Skills</a></li>
-                    </ul>
-                </li>
-                <li><a href="achievements.html">Recognition</a></li>
-                <li><a href="personal/">Personal</a></li>
-                <li class="nav-dropdown nav-dropdown-active">
-                    <a href="#" class="nav-dropdown-toggle">Connect <i class="fas fa-chevron-down"></i></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
-                        <li><a href="booking.html" class="active-link" data-i18n="nav_booking">Book a Call</a></li>
-                    </ul>
-                </li>
-            </ul>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<header class="top field">
+    <div class="wrap">
+        <a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="#fff"><ellipse cx="20" cy="8" rx="5" ry="7"/><ellipse cx="20" cy="8" rx="5" ry="7" transform="rotate(45 20 20)"/><ellipse cx="20" cy="8" rx="5" ry="7" transform="rotate(90 20 20)"/><ellipse cx="20" cy="8" rx="5" ry="7" transform="rotate(135 20 20)"/><ellipse cx="20" cy="8" rx="5" ry="7" transform="rotate(180 20 20)"/><ellipse cx="20" cy="8" rx="5" ry="7" transform="rotate(225 20 20)"/><ellipse cx="20" cy="8" rx="5" ry="7" transform="rotate(270 20 20)"/><ellipse cx="20" cy="8" rx="5" ry="7" transform="rotate(315 20 20)"/></g><circle cx="20" cy="20" r="5.5" fill="#F0B440"/></svg><span data-i18n="name">Alireza Toghiani</span></a>
+        <nav class="menu" id="menu" aria-label="Main">
+            <a href="index.html#services" data-i18n="nav_services">Services</a>
+            <a href="projects.html" data-i18n="nav_work">Work</a>
+            <a href="experience.html" data-i18n="nav_experience">Experience</a>
+            <a href="about.html" data-i18n="nav_about">About</a>
+            <a href="contact.html" data-i18n="nav_contact">Contact</a>
+            <a class="btn btn-main btn-small" href="booking.html" aria-current="page" data-i18n="nav_booking">Book a call</a>
+        </nav>
+        <div class="tools">
+            <label class="sr" for="lang-select">Language</label>
+            <select id="lang-select">
+                <option value="en" lang="en" aria-label="English">EN</option>
+                <option value="fr" lang="fr" aria-label="Français">FR</option>
+                <option value="fa" lang="fa" aria-label="فارسی">FA</option>
+            </select>
+            <button type="button" id="theme-toggle" aria-label="Dark mode" aria-pressed="false">
+                <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M5 5l1.8 1.8M17.2 17.2L19 19M5 19l1.8-1.8M17.2 6.8L19 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+            <button type="button" class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            </button>
         </div>
-    </nav>
-
-    <div class="page-content">
-        <!-- Booking Section -->
-        <section id="booking" class="booking">
-            <div class="container">
-                <h2 class="section-title" data-i18n="booking_title">Book a Call</h2>
-                <p class="booking-description" data-i18n="booking_description">Pick a time that works for you and let's chat!</p>
-                <div class="timezone-picker">
-                    <i class="fas fa-globe-americas"></i>
+    </div>
+</header>
+<main id="main">
+<section class="head field">
+    <div class="wrap">
+        <h1 data-i18n="booking_title">Book a call</h1>
+        <p class="lead" data-i18n="booking_lead">30 minutes on Google Meet. Pick a day and a time, and the invite lands in your inbox.</p>
+    </div>
+</section>
+<section class="band" aria-label="Booking">
+    <div class="wrap">
+        <div class="book" id="booking" data-loading="">
+            <div>
+                <div class="cal-head">
+                    <h2 id="cal-title"></h2>
+                    <div>
+                        <button type="button" id="cal-prev" data-i18n-label="booking_prev" aria-label="Previous month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                        <button type="button" id="cal-next" data-i18n-label="booking_next" aria-label="Next month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                    </div>
+                </div>
+                <div id="cal-week" aria-hidden="true"></div>
+                <div id="cal-days" role="group" aria-labelledby="cal-title"></div>
+                <div class="zone">
+                    <label for="tz-select" data-i18n="booking_tz">Time zone</label>
                     <select id="tz-select"></select>
                 </div>
-                <div class="booking-progress">
-                    <div class="progress-step active" data-step="1">
-                        <div class="step-number">1</div>
-                        <span data-i18n="booking_step_date">Select Date</span>
-                    </div>
-                    <div class="progress-line"></div>
-                    <div class="progress-step" data-step="2">
-                        <div class="step-number">2</div>
-                        <span data-i18n="booking_step_time">Choose Time</span>
-                    </div>
-                    <div class="progress-line"></div>
-                    <div class="progress-step" data-step="3">
-                        <div class="step-number">3</div>
-                        <span data-i18n="booking_step_confirm">Confirm</span>
-                    </div>
-                </div>
-                <div class="booking-widget">
-                    <div class="booking-calendar">
-                        <div class="calendar-header">
-                            <button class="cal-nav-btn" id="cal-prev"><i class="fas fa-chevron-left"></i></button>
-                            <h3 id="cal-month-year"></h3>
-                            <button class="cal-nav-btn" id="cal-next"><i class="fas fa-chevron-right"></i></button>
-                        </div>
-                        <div class="calendar-weekdays">
-                            <span data-i18n="cal_sun">Sun</span><span data-i18n="cal_mon">Mon</span><span data-i18n="cal_tue">Tue</span><span data-i18n="cal_wed">Wed</span><span data-i18n="cal_thu">Thu</span><span data-i18n="cal_fri">Fri</span><span data-i18n="cal_sat">Sat</span>
-                        </div>
-                        <div class="calendar-days" id="cal-days"></div>
-                    </div>
-                    <div class="booking-slots" id="booking-slots">
-                        <div class="slots-placeholder">
-                            <i class="fas fa-calendar-check"></i>
-                            <p data-i18n="booking_placeholder">Select a date to see available times</p>
-                        </div>
-                    </div>
-                </div>
             </div>
-        </section>
-    </div>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p data-i18n-html="footer_copyright">&copy; 2026 Alireza Toghiani Khorasgani. All rights reserved.</p>
-            <p data-i18n-html="footer_built">Built with <i class="fas fa-heart"></i> in Montreal</p>
+            <div id="booking-slots"></div>
         </div>
-    </footer>
-
-    <script src="script.js"></script>
+        <p class="sr" id="booking-status" role="status"></p>
+        <noscript><p>Booking needs JavaScript. You can email me instead. <a href="mailto:alireza.toghiani@icloud.com">alireza.toghiani@icloud.com</a></p></noscript>
+    </div>
+</section>
+</main>
+<footer class="foot deep">
+    <div class="wrap">
+        <ul>
+            <li><a href="personal/" data-i18n="nav_personal">Running</a></li>
+            <li><a href="links/" data-i18n="nav_links">All my links</a></li>
+        </ul>
+        <ul>
+            <li><a href="https://www.youtube.com/@DevMvRick" target="_blank" rel="noopener me">YouTube</a></li>
+            <li><a href="https://www.instagram.com/devmvrick/" target="_blank" rel="noopener me">Instagram</a></li>
+            <li><a href="https://x.com/DevMvRick" target="_blank" rel="noopener me">X</a></li>
+            <li><a href="https://www.linkedin.com/in/alireza12t" target="_blank" rel="noopener me">LinkedIn</a></li>
+            <li><a href="https://github.com/alireza12t" target="_blank" rel="noopener me">GitHub</a></li>
+            <li><a href="https://medium.com/@devmvrick" target="_blank" rel="noopener me">Medium</a></li>
+        </ul>
+        <p>© 2026 <span data-i18n="name">Alireza Toghiani</span></p>
+    </div>
+</footer>
+<script src="script.js?v=20261215"></script>
+<script src="booking.js?v=20261215"></script>
 </body>
 </html>
