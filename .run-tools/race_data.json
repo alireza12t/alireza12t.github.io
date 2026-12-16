@@ -2,12 +2,12 @@
   "athlete": "Alireza Toghiani",
   "race_date": "2026-05-03",
   "race_name": "Toronto Marathon",
-  "generated": "2026-12-16T04:35:06.632715",
+  "generated": "2026-12-16T19:43:02.747325",
   "predicted_lo": "5h10m39s",
   "predicted_hi": "5h34m33s",
   "mp_pace": "7:21/km",
   "peak_week_km": 26.8,
-  "total_km_90d": 175.2,
+  "total_km_90d": 172.1,
   "longest_run_km": 11.75,
   "longest_run_date": "2026-09-19",
   "taper_note": "YES \u2014 current week is 4% of previous (0 vs 12 km)",
@@ -15,11 +15,11 @@
   "weeks": [
     {
       "label": "Sep 14",
-      "n_runs": 4,
-      "total_km": 23.5,
+      "n_runs": 3,
+      "total_km": 20.4,
       "longest_km": 11.8,
-      "total_time_s": 9801,
-      "med_easy_pace_s": 406
+      "total_time_s": 8534,
+      "med_easy_pace_s": 503
     },
     {
       "label": "Sep 21",
@@ -127,18 +127,6 @@
     }
   ],
   "runs": [
-    {
-      "date": "2026-09-17",
-      "dow": "Thu",
-      "name": "Morning Run",
-      "dist_km": 3.12,
-      "duration_s": 1267,
-      "pace": "6:45/km",
-      "avg_hr": 144.6,
-      "max_hr": 169.0,
-      "elev_m": 77,
-      "type": "recovery"
-    },
     {
       "date": "2026-09-17",
       "dow": "Thu",
