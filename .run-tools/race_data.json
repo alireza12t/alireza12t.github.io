@@ -2,23 +2,23 @@
   "athlete": "Alireza Toghiani",
   "race_date": "2026-05-03",
   "race_name": "Toronto Marathon",
-  "generated": "2026-12-16T19:43:02.747325",
+  "generated": "2026-12-17T16:08:46.986522",
   "predicted_lo": "5h10m39s",
   "predicted_hi": "5h34m33s",
   "mp_pace": "7:21/km",
   "peak_week_km": 26.8,
-  "total_km_90d": 172.1,
+  "total_km_90d": 168.4,
   "longest_run_km": 11.75,
   "longest_run_date": "2026-09-19",
   "taper_note": "YES \u2014 current week is 4% of previous (0 vs 12 km)",
-  "lr_summary": "11.8 km on 2026-09-19 (87 days ago) \u26a0\u26a0 ONLY 11.8 km \u2014 marathon prep expects \u226528\u201332 km \u26a0 87 days ago \u2014 may be too far back",
+  "lr_summary": "11.8 km on 2026-09-19 (88 days ago) \u26a0\u26a0 ONLY 11.8 km \u2014 marathon prep expects \u226528\u201332 km \u26a0 88 days ago \u2014 may be too far back",
   "weeks": [
     {
       "label": "Sep 14",
-      "n_runs": 3,
-      "total_km": 20.4,
+      "n_runs": 2,
+      "total_km": 16.7,
       "longest_km": 11.8,
-      "total_time_s": 8534,
+      "total_time_s": 7085,
       "med_easy_pace_s": 503
     },
     {
@@ -127,18 +127,6 @@
     }
   ],
   "runs": [
-    {
-      "date": "2026-09-17",
-      "dow": "Thu",
-      "name": "Intervals Run",
-      "dist_km": 3.65,
-      "duration_s": 1449,
-      "pace": "6:36/km",
-      "avg_hr": 158.7,
-      "max_hr": 172.0,
-      "elev_m": 46,
-      "type": "recovery"
-    },
     {
       "date": "2026-09-19",
       "dow": "Sat",
@@ -781,7 +769,7 @@
       "date": "Apr 27",
       "day": "Mon",
       "km": "6",
-      "note": "Easy 7:07/km \u2014 gentle shakeout, just flush the legs"
+      "note": "Easy 7:08/km \u2014 gentle shakeout, just flush the legs"
     },
     {
       "date": "Apr 28",
@@ -805,7 +793,7 @@
       "date": "May 1",
       "day": "Fri",
       "km": "5",
-      "note": "Easy 7:07/km \u2014 shakeout, stop before you feel tired"
+      "note": "Easy 7:08/km \u2014 shakeout, stop before you feel tired"
     },
     {
       "date": "May 2",
