@@ -2,7 +2,7 @@
   "athlete": "Alireza Toghiani",
   "race_date": "2026-05-03",
   "race_name": "Toronto Marathon",
-  "generated": "2026-12-17T16:08:46.986522",
+  "generated": "2026-12-18T15:58:53.826711",
   "predicted_lo": "5h10m39s",
   "predicted_hi": "5h34m33s",
   "mp_pace": "7:21/km",
@@ -11,7 +11,7 @@
   "longest_run_km": 11.75,
   "longest_run_date": "2026-09-19",
   "taper_note": "YES \u2014 current week is 4% of previous (0 vs 12 km)",
-  "lr_summary": "11.8 km on 2026-09-19 (88 days ago) \u26a0\u26a0 ONLY 11.8 km \u2014 marathon prep expects \u226528\u201332 km \u26a0 88 days ago \u2014 may be too far back",
+  "lr_summary": "11.8 km on 2026-09-19 (89 days ago) \u26a0\u26a0 ONLY 11.8 km \u2014 marathon prep expects \u226528\u201332 km \u26a0 89 days ago \u2014 may be too far back",
   "weeks": [
     {
       "label": "Sep 14",
