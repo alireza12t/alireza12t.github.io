@@ -2,24 +2,24 @@
   "athlete": "Alireza Toghiani",
   "race_date": "2026-05-03",
   "race_name": "Toronto Marathon",
-  "generated": "2026-12-19T15:14:54.045322",
+  "generated": "2026-12-20T15:28:54.420263",
   "predicted_lo": "5h10m39s",
   "predicted_hi": "5h34m33s",
   "mp_pace": "7:21/km",
   "peak_week_km": 26.8,
-  "total_km_90d": 156.6,
+  "total_km_90d": 154.4,
   "longest_run_km": 8.81,
   "longest_run_date": "2026-10-19",
   "taper_note": "YES \u2014 current week is 44% of previous (5 vs 12 km)",
-  "lr_summary": "8.8 km on 2026-10-19 (60 days ago) \u26a0\u26a0 ONLY 8.8 km \u2014 marathon prep expects \u226528\u201332 km \u26a0 60 days ago \u2014 may be too far back",
+  "lr_summary": "8.8 km on 2026-10-19 (61 days ago) \u26a0\u26a0 ONLY 8.8 km \u2014 marathon prep expects \u226528\u201332 km \u26a0 61 days ago \u2014 may be too far back",
   "weeks": [
     {
       "label": "Sep 21",
-      "n_runs": 5,
-      "total_km": 10.9,
+      "n_runs": 4,
+      "total_km": 8.6,
       "longest_km": 4.2,
-      "total_time_s": 4409,
-      "med_easy_pace_s": 409
+      "total_time_s": 3481,
+      "med_easy_pace_s": 440
     },
     {
       "label": "Sep 28",
@@ -119,18 +119,6 @@
     }
   ],
   "runs": [
-    {
-      "date": "2026-09-21",
-      "dow": "Mon",
-      "name": "Short Run",
-      "dist_km": 2.27,
-      "duration_s": 928,
-      "pace": "6:48/km",
-      "avg_hr": 145.6,
-      "max_hr": 162.0,
-      "elev_m": 17,
-      "type": "recovery"
-    },
     {
       "date": "2026-09-23",
       "dow": "Wed",
@@ -761,7 +749,7 @@
       "date": "Apr 27",
       "day": "Mon",
       "km": "6",
-      "note": "Easy 7:08/km \u2014 gentle shakeout, just flush the legs"
+      "note": "Easy 7:09/km \u2014 gentle shakeout, just flush the legs"
     },
     {
       "date": "Apr 28",
@@ -785,7 +773,7 @@
       "date": "May 1",
       "day": "Fri",
       "km": "5",
-      "note": "Easy 7:08/km \u2014 shakeout, stop before you feel tired"
+      "note": "Easy 7:09/km \u2014 shakeout, stop before you feel tired"
     },
     {
       "date": "May 2",
