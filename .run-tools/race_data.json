@@ -2,24 +2,24 @@
   "athlete": "Alireza Toghiani",
   "race_date": "2026-05-03",
   "race_name": "Toronto Marathon",
-  "generated": "2026-12-22T17:17:57.675663",
+  "generated": "2026-12-23T16:55:50.909074",
   "predicted_lo": "5h10m39s",
   "predicted_hi": "5h34m33s",
   "mp_pace": "7:21/km",
   "peak_week_km": 26.8,
-  "total_km_90d": 154.4,
+  "total_km_90d": 153.9,
   "longest_run_km": 8.81,
   "longest_run_date": "2026-10-19",
   "taper_note": "YES \u2014 current week is 44% of previous (5 vs 12 km)",
-  "lr_summary": "8.8 km on 2026-10-19 (63 days ago) \u26a0\u26a0 ONLY 8.8 km \u2014 marathon prep expects \u226528\u201332 km \u26a0 63 days ago \u2014 may be too far back",
+  "lr_summary": "8.8 km on 2026-10-19 (64 days ago) \u26a0\u26a0 ONLY 8.8 km \u2014 marathon prep expects \u226528\u201332 km \u26a0 64 days ago \u2014 may be too far back",
   "weeks": [
     {
       "label": "Sep 21",
-      "n_runs": 4,
-      "total_km": 8.6,
+      "n_runs": 3,
+      "total_km": 8.2,
       "longest_km": 4.2,
-      "total_time_s": 3481,
-      "med_easy_pace_s": 440
+      "total_time_s": 3281,
+      "med_easy_pace_s": 409
     },
     {
       "label": "Sep 28",
@@ -119,18 +119,6 @@
     }
   ],
   "runs": [
-    {
-      "date": "2026-09-23",
-      "dow": "Wed",
-      "name": "Afternoon Run",
-      "dist_km": 0.43,
-      "duration_s": 200,
-      "pace": "7:49/km",
-      "avg_hr": 149.0,
-      "max_hr": 157.0,
-      "elev_m": 0,
-      "type": "recovery"
-    },
     {
       "date": "2026-09-24",
       "dow": "Thu",
@@ -749,7 +737,7 @@
       "date": "Apr 27",
       "day": "Mon",
       "km": "6",
-      "note": "Easy 7:09/km \u2014 gentle shakeout, just flush the legs"
+      "note": "Easy 7:08/km \u2014 gentle shakeout, just flush the legs"
     },
     {
       "date": "Apr 28",
@@ -773,7 +761,7 @@
       "date": "May 1",
       "day": "Fri",
       "km": "5",
-      "note": "Easy 7:09/km \u2014 shakeout, stop before you feel tired"
+      "note": "Easy 7:08/km \u2014 shakeout, stop before you feel tired"
     },
     {
       "date": "May 2",
