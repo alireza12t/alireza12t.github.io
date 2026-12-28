@@ -1,7 +1,7 @@
 // Rules and cards. Pure: apply(state, action, playerId, rand, now) returns a new state, or null if the move is not allowed.
 (function (root) {
 // Card and house kinds:
-// do = do it or skip | duel = pick a rival, then the winner | side = pick the winning side of the table
+// do = do it or skip | duel = pick a rival, then the winner | side = pick the winning team
 // most = everyone votes for a player | ab = everyone votes A or B | never = have you, or never | guess = guess the dice
 // rule = write a rule | pick = pick a buddy | swap = swap places | mission = private mission | fx = instant effect | deck = draw a card
 const H = [ // name, category, kind, text, seconds, extra
@@ -25,7 +25,7 @@ const H = [ // name, category, kind, text, seconds, extra
 ['Two truths, one lie','t','do','Say three things about yourself. Everyone who guesses the lie wrong takes a sip.',45],
 ['The roast','s','duel','Pick a willing friend and trade one harmless joke each. The table picks the funnier one.',45],
 ['Recovery zone','r','fx','Water for the whole table. Relax for a minute.',0,'plus1'],
-['Side battle','g','deck','',0,'group'],
+['Team battle','g','deck','',0,'group'],
 ['Staring contest','d','duel','Pick a rival. First to blink or laugh loses.',0],
 ['Hot seat','t','do','The table fires three quick, light questions at you.',45],
 ['Alphabet battle','d','duel','Pick a rival and a category. Take turns: A, then B, then C. The first to freeze loses.',60],
@@ -65,7 +65,7 @@ wild: [ // text, seconds
 ['Explain how a fridge works, with total confidence.',30],
 ['Say one sentence in the accent the table picks.',20],
 ['Give a breakup speech to your phone.',30],
-['Name one thing you like about every person on your side of the table.',40],
+['Name one thing you like about every person on your team.',40],
 ['Sing any song title as if it is opera.',20],
 ['Find something in common with the person farthest from you. If you cannot, you both sip.',60],
 ],
@@ -104,14 +104,14 @@ duel: [
 ['Guess how many people are in this bar. The table counts. Closest wins.',30],
 ],
 group: [
-['side','Categories: you pick the topic. Sides take turns until only one is left.',60],
-['side','Charades: act for your side. If they get it in time, your side wins. If not, the side opposite wins.',45],
-['side','Hum a song. The first side to guess it wins.',45],
-['side','Every side invents a team name and a slogan. Clap for the best one.',60],
+['side','Categories: you pick the topic. Teams take turns until only one is left.',60],
+['side','Charades: act for your own team. If they get it in time they win. If not, the first other team to get it does.',45],
+['side','Hum a song. The first team to guess it wins.',45],
+['side','Every team invents a slogan. Clap for the best one.',60],
 ['side','Tallest coaster tower. Go!',60],
-['side','Without talking, line up your side\'s phones by owner\'s birthday. Fastest correct side wins.',60],
-['side','Rock paper scissors: one champion per side, knockout.',60],
-['side','Your side tells a story one word each. No pauses and you win. If you pause, the side opposite wins.',45],
+['side','Without talking, line up your team\'s phones by owner\'s birthday. Fastest correct team wins.',60],
+['side','Rock paper scissors: one champion per team, knockout.',60],
+['side','Each team tells a story, one word per person. The team that lasts longest without a pause wins.',45],
 ['do','Count to {n} as a table, one person per number, in no set order. If two speak at once, both sip and you restart.',60],
 ['do','On three, everyone raises a hand. The last hand up sips.',0],
 ['do','Everyone changes the name of their drink. Use the new names for the rest of the round.',30],
@@ -125,8 +125,8 @@ group: [
 ],
 star: [ // only in the pack when a birthday star is chosen
 ['do','Everyone tells {star} one thing they should do this year. {star} picks a favourite.',60],
-['do','Sing one line of happy birthday to {star}, each side of the table in a different style.',45],
-['side','Birthday quiz: {star} asks one question about their own life. The first side to get it right wins.',45],
+['do','Sing one line of happy birthday to {star}, each team in a different style.',45],
+['side','Birthday quiz: {star} asks one question about their own life. The first team to get it right wins.',45],
 ['do','Tell the table your best {star} story, or how you met.',45],
 ],
 most: ['Who is most likely to become famous by accident?','Who is most likely to survive a zombie apocalypse?','Who is most likely to fall asleep at their own party?','Who is most likely to talk their way out of a parking ticket?','Who is most likely to adopt five dogs in one day?','Who is most likely to cry at an advert?','Who is most likely to win a cooking show?','Who is most likely to get lost with the map open?','Who is most likely to reply three weeks later?','Who is most likely to order for the whole table?','Who is most likely to start a cult by mistake?','Who is most likely to bring a spreadsheet on holiday?','Who is most likely to befriend the bartender?','Who is most likely to be the last one to leave tonight?'],
@@ -137,7 +137,7 @@ chaos: [ // kind, text, seconds, extra
 ['fx','Turns now go the other way round.',0,'rev'],
 ['fx','The turn order has been shuffled. Good luck.',0,'shuffle'],
 ['fx','You and {rnd} have swapped places on the board.',0,'swaprnd'],
-['fx','Everyone on your side of the table gets a point.',0,'sideup'],
+['fx','Everyone on your team gets a point.',0,'sideup'],
 ['fx','Whoever has the fewest points gets a shield.',0,'lastshield'],
 ['auto','You are the question master until your next turn. Anyone who answers your questions sips.'],
 ['auto','Everyone must speak to you as if you are royalty until your next turn.'],
@@ -148,8 +148,9 @@ chaos: [ // kind, text, seconds, extra
 mission: ['Get three different people to say the word "exactly".','Get someone to explain something you already know.','Start a round of applause.','Get two people to swap seats.','Get someone to show you a photo of a pet.','Copy one person\'s posture for two minutes without them noticing.','Make someone say "wait, what?".','Get someone to sing at least four words.','Use the word "pineapple" three times in normal conversation.','Get someone to tell you their middle name.','Convince the player opposite that you have met someone famous.','Get three people to look at the ceiling.','Get someone to teach you a word in another language.','Get a high score on nothing: make someone say "well done" to you.','Start a toast that at least five people join.','Get someone to finish your sentence.'],
 };
 const CARDS = D.wild.length+D.truth.length+D.duel.length+D.group.length+D.star.length+D.most.length+D.ab.length+D.chaos.length+D.mission.length;
-const SIDES = ['Left','Top','Right','Bottom'];
-const MAX = 16;
+const TEAMS = ['Lemon','Cherry','Mint','Berry']; // the game deals people into teams
+const MAX = 16, LIMIT = 20; // seats by default, and the most an admin can set
+const seats = s => s.max||MAX;
 const clone = o => JSON.parse(JSON.stringify(o));
 const fresh = () => ({phase:'lobby',mins:60,star:null,host:null,players:{},votes:{}});
 const ids = s => Object.keys(s.players).sort((a,b)=>s.players[a].at-s.players[b].at||(a<b?-1:1));
@@ -158,7 +159,9 @@ const nm = (s,p) => s.players[p]?s.players[p].name:'Someone';
 const ranked = s => ids(s).sort((a,b)=>(s.pts[b]||0)-(s.pts[a]||0));
 
 function sync(s){ // take in late arrivals, drop people who left
-  for(const p of ids(s)) if(!(p in s.pos)){ s.pos[p]=s.players[p].side*10; s.trav[p]=0; s.pts[p]=0; s.order.push(p); }
+  for(const p of ids(s)) if(!(p in s.pos)){ const n=[0,0,0,0]; for(const q in s.team) if(s.players[q]) n[s.team[q]]++; s.team[p]=n.indexOf(Math.min(...n)); s.pos[p]=s.team[p]*10; s.trav[p]=0; s.pts[p]=0; s.order.push(p); }
+  s.rules=s.rules.filter(r=>s.players[r.by]);
+  if(s.card&&s.card.opp&&!s.players[s.card.opp]) s.card.opp=null;
   if(s.order.some(p=>!s.players[p])){
     const cur=s.order[s.cur]; let i=s.cur;
     while(i<s.order.length&&!s.players[s.order[i]]) i++;
@@ -167,6 +170,8 @@ function sync(s){ // take in late arrivals, drop people who left
     if(cur&&!s.players[cur]&&s.phase==='card'){ s.phase='roll'; s.card=null; }
   }
 }
+// What every phone shows: the stored game with leavers taken out and late arrivals put in, the same way everywhere.
+function tidy(s0){ if(!s0.order) return s0; const s=clone(s0); sync(s); if(!s.order.length&&s.phase!=='over') s.phase='lobby'; return s; }
 function draw(s,deck,n,rand){
   s.seen=s.seen||{}; let u=s.seen[deck]||[];
   if(u.length>=n) u=[];
@@ -180,7 +185,7 @@ function open(s,p,rand){
     let k=c.x; c.x=null; if(k==='wild'&&rand()<.4) k='group'; // more whole-table cards, so 15 people are not left waiting
     if(k==='most'){ c.kind='most'; c.text=D.most[draw(s,k,D.most.length,rand)]; }
     else if(k==='ab'){ const q=D.ab[draw(s,k,D.ab.length,rand)]; c.kind='ab'; c.a=q[0]; c.b=q[1]; c.text='Would you rather…'; }
-    else if(k==='group'){ const all=s.star&&s.players[s.star]?D.group.concat(D.star):D.group; const q=all[draw(s,k,all.length,rand)]; c.kind=q[0]; c.text=q[1]; c.secs=q[2]||0; c.cat='g'; c.title=q[0]==='side'?'Side battle':'Whole table'; }
+    else if(k==='group'){ const all=s.star&&s.players[s.star]?D.group.concat(D.star):D.group; const q=all[draw(s,k,all.length,rand)]; c.kind=q[0]; c.text=q[1]; c.secs=q[2]||0; c.cat='g'; c.title=q[0]==='side'?'Team battle':'Whole table'; }
     else if(k==='chaos'){ const q=D.chaos[draw(s,k,D.chaos.length,rand)]; c.kind=q[0]; c.text=q[1]; c.x=q[3]||null; }
     else { const q=D[k][draw(s,k,D[k].length,rand)]; c.kind=k==='duel'?'duel':'do'; c.text=q[0]; c.secs=q[1]; }
   }
@@ -209,30 +214,29 @@ function finish(s,p,lines,sip,now,again){
 const list = (s,a) => { const n=a.map(p=>nm(s,p)); return n.length<2?n.join(''):n.slice(0,-1).join(', ')+' and '+n[n.length-1]; };
 
 function apply(s0,a,me,rand,now){
-  const s=clone(s0), t=a.type, isHost=me===host(s)||!!s.local, cur=s.order&&s.order[s.cur], mine=me===cur||!!s.local, c=s.card;
+  const s=clone(s0), t=a.type, isHost=!!s.local||(s.ah?a.admin===true:me===host(s)), cur=s.order&&s.order[s.cur], mine=me===cur||!!s.local||!!(a.cover&&isHost), c=s.card;
   if(t==='join'){
     const name=String(a.name||'').trim().slice(0,14); if(!name) return null;
-    if(!s.players[me]&&ids(s).length>=MAX) return null;
-    s.players[me]={name,ch:(a.ch|0)&15,side:(a.side|0)&3,at:s.players[me]?s.players[me].at:now}; return s;
+    if(!s.players[me]&&ids(s).length>=seats(s)) return null;
+    s.players[me]={name,ch:(a.ch|0)&15,at:s.players[me]?s.players[me].at:now}; return s;
   }
   if(t==='vote'){ if(!c||!s.players[me]) return null; s.votes[me]={turn:s.turn,v:a.v}; return s; }
-  if(t==='host'){ if(!s.players[me]) return null; s.host=me; return s; }
-  if(t==='remove'){ if(!isHost) return null; delete s.players[a.pid]; if(s.star===a.pid) s.star=null; if(s.order) sync(s); if(s.order&&!s.order.length) return Object.assign(fresh(),{local:s.local}); return s; }
+  if(t==='max'){ const n=a.n|0; if(!isHost||n<2||n>LIMIT||n<ids(s).length) return null; s.max=n; return s; }
+  if(t==='host'){ if(s.ah||!s.players[me]) return null; s.host=me; return s; }
+  if(t==='remove'){ if(!isHost) return null; delete s.players[a.pid]; if(s.star===a.pid) s.star=null; if(s.order) sync(s); if(s.order&&!s.order.length) return Object.assign(fresh(),{local:s.local,ah:s.ah,max:s.max}); return s; }
   if(t==='star'){ if(!isHost) return null; s.star=s.star===a.pid?null:a.pid; return s; }
   if(t==='mins'){ if(!isHost) return null; s.mins=a.mins|0; return s; }
-  if(t==='lobby'){ if(!isHost) return null; const f=fresh(); return Object.assign(f,{players:s.players,mins:s.mins,star:s.star,host:s.host,local:s.local}); }
+  if(t==='lobby'){ if(!isHost) return null; const f=fresh(); return Object.assign(f,{players:s.players,mins:s.mins,star:s.star,host:s.host,local:s.local,ah:s.ah,max:s.max}); }
   if(t==='start'){
     if(!isHost||ids(s).length<2||s.phase==='roll'||s.phase==='card') return null;
-    Object.assign(s,{phase:'roll',pos:{},trav:{},pts:{},order:[],cur:0,dir:1,turn:now,done:0,rules:[],missions:{},shield:{},seen:{},card:null,last:null,move:null,votes:{},ends:s.mins?now+s.mins*6e4:0});
-    // one player from each side in turn, so nobody waits for a whole side
-    const by=[0,1,2,3].map(k=>ids(s).filter(p=>s.players[p].side===k)); sync(s); s.order=[];
-    while(by.some(b=>b.length)) for(const b of by) if(b.length) s.order.push(b.shift());
+    Object.assign(s,{phase:'roll',team:{},pos:{},trav:{},pts:{},order:[],cur:0,dir:1,turn:now,done:0,rules:[],missions:{},shield:{},seen:{},card:null,last:null,move:null,votes:{},ends:s.mins?now+s.mins*6e4:0});
+    sync(s); // people join the teams in turn, so the turn order already alternates between teams
     return s;
   }
   if(!s.order) return null;
   sync(s);
   if(t==='end'){ if(!isHost) return null; s.phase='over'; s.card=null; return s; }
-  if(t==='pass'){ if(s.phase==='over'||!s.players[me]&&!s.local) return null; finish(s,cur,[nm(s,cur)+' is away, so we move on.'],[],now); return s; }
+  if(t==='pass'){ if(a.turn!=null&&a.turn!==s.turn) return null; if(s.phase==='over'||!s.players[me]&&!isHost) return null; finish(s,cur,[nm(s,cur)+' is away, so we move on.'],[],now); return s; }
   if(!mine||s.phase==='over') return null;
   if(t==='claim'){ if(!s.missions[cur]) return null; s.pts[cur]+=3; delete s.missions[cur]; s.said={id:(s.said?s.said.id:0)+1,text:nm(s,cur)+' finished a secret mission. 3 points!'}; return s; }
   if(t==='roll'){
@@ -250,15 +254,15 @@ function apply(s0,a,me,rand,now){
     else finish(s,cur,[N+' passed. 2 sips.'],[cur],now);
     return s;
   }
-  if(t==='opp'){ if(c.kind!=='duel'||!s.players[a.pid]||a.pid===cur) return null; c.opp=a.pid; return s; }
+  if(t==='opp'){ if(c.kind!=='duel') return null; if(!a.pid){ c.opp=null; return s; } if(!s.players[a.pid]||a.pid===cur) return null; c.opp=a.pid; return s; }
   if(t==='win'){
     if(c.kind!=='duel'||!c.opp||(a.pid!==cur&&a.pid!==c.opp)) return null;
     const lose=a.pid===cur?c.opp:cur; s.pts[a.pid]+=2; if(c.x==='fwd2') go(s,a.pid,2);
     finish(s,cur,[nm(s,a.pid)+' wins! 2 points.',nm(s,lose)+' sips.'],[lose],now); return s;
   }
   if(t==='side'){
-    if(c.kind!=='side') return null; const win=ids(s).filter(p=>s.players[p].side===a.side); if(!win.length) return null;
-    win.forEach(p=>s.pts[p]++); finish(s,cur,[SIDES[a.side]+' side wins! A point each.','Everyone else sips.'],ids(s).filter(p=>s.players[p].side!==a.side),now); return s;
+    if(c.kind!=='side') return null; const win=ids(s).filter(p=>s.team[p]===a.side); if(!win.length) return null;
+    win.forEach(p=>s.pts[p]++); finish(s,cur,['Team '+TEAMS[a.side]+' wins! A point each.','Everyone else sips.'],ids(s).filter(p=>s.team[p]!==a.side),now); return s;
   }
   if(t==='rule'){
     const x=String(a.text||'').trim().slice(0,80); if(c.kind!=='rule'||!x) return null;
@@ -266,10 +270,11 @@ function apply(s0,a,me,rand,now){
     const text=st?x:'Nobody says "'+x+'"'; s.rules.push({by:cur,text,sticky:st}); s.pts[cur]++; finish(s,cur,['New rule: '+text],[],now); return s;
   }
   if(t==='pick'){
-    if(!s.players[a.pid]||a.pid===cur) return null;
+    if(!s.players[a.pid]) return null;
+    if(c.kind==='most'&&s.local){ finish(s,cur,[nm(s,a.pid)+' it is. Sip!'],[a.pid],now); return s; }
+    if(a.pid===cur) return null;
     if(c.kind==='pick'){ const text=N+' and '+nm(s,a.pid)+' sip together'; s.rules.push({by:cur,text}); s.pts[cur]++; s.pts[a.pid]++; finish(s,cur,[text+'.','A point each.'],[],now); return s; }
     if(c.kind==='swap'){ const p=s.pos[cur]; s.pos[cur]=s.pos[a.pid]; s.pos[a.pid]=p; finish(s,cur,[N+' and '+nm(s,a.pid)+' swapped places.'],[],now); return s; }
-    if(c.kind==='most'&&s.local){ finish(s,cur,[nm(s,a.pid)+' it is. Sip!'],[a.pid],now); return s; }
     return null;
   }
   if(t==='reveal'){
@@ -317,12 +322,12 @@ function apply(s0,a,me,rand,now){
       if(x==='lastshield'){ s.shield[low]=(s.shield[low]||0)+1; L.push(nm(s,low)+' gets a shield.'); }
       if(x==='shuffle'){ const o=s.order.filter(p=>p!==cur); for(let i=o.length-1;i>0;i--){ const j=Math.floor(rand()*(i+1)); [o[i],o[j]]=[o[j],o[i]]; } s.order=[cur,...o]; s.cur=0; L.push('New turn order!'); }
       if(x==='swaprnd'&&s.players[c.rnd]){ const p=s.pos[cur]; s.pos[cur]=s.pos[c.rnd]; s.pos[c.rnd]=p; L.push(N+' and '+nm(s,c.rnd)+' swapped places.'); }
-      if(x==='sideup'){ ids(s).filter(p=>s.players[p].side===s.players[cur].side).forEach(p=>s.pts[p]++); L.push('A point for the whole '+SIDES[s.players[cur].side].toLowerCase()+' side.'); }
+      if(x==='sideup'){ ids(s).filter(p=>s.team[p]===s.team[cur]).forEach(p=>s.pts[p]++); L.push('A point for everyone on team '+TEAMS[s.team[cur]]+'.'); }
       finish(s,cur,L,sip,now,again); return s;
     }
   }
   return null;
 }
-const api={H,D,CARDS,SIDES,MAX,fresh,ids,host,ranked,apply,clone};
+const api={H,D,CARDS,TEAMS,MAX,LIMIT,seats,fresh,ids,host,ranked,tidy,apply,clone};
 if(typeof module!=='undefined') module.exports=api; else root.G=api;
 })(typeof window!=='undefined'?window:globalThis);

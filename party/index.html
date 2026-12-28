@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Drinking Monopoly</title>
-<meta name="robots" content="noindex"><meta name="description" content="A party board game for up to 16 friends, one phone each."><meta name="theme-color" content="#ff7a66"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="description" content="A party board game for up to 20 friends, one phone each."><meta name="theme-color" content="#ff7a66"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ff7a66,#3b1430);--on:light-dark(#2b0f1f,#ffeae2);--pa:light-dark(#fffaf5,#54213f);--ink:light-dark(#2b0f1f,#ffeae2);--dim:light-dark(#745463,#dcb4c4);--line:light-dark(#f0ddd2,#74365a);--go:light-dark(#2b0f1f,#ffd9cc);--goin:light-dark(#fff,#2b0f1f)}
@@ -33,10 +33,9 @@ svg.c{display:block;width:100%;height:100%;overflow:visible}
 form{display:grid;gap:16px}
 .chars{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
 .chars button{padding:4px;aspect-ratio:1;min-height:0;position:relative}.chars button[aria-pressed=true]{background:light-dark(#ffd3c8,#8a3a66);animation:pop .3s}.chars .used{opacity:.3}
-.seat{display:grid;grid-template:"t t t" auto "l m r" 64px "b b b" auto/64px 1fr 64px;gap:6px}
-.seat button{background:light-dark(#f6e6dc,#6b2c50);padding:4px}.seat button[aria-pressed=true]{background:var(--go);color:var(--goin)}
-.seat span{grid-area:m;background:light-dark(#d99a63,#8d5a35);color:#2b0f1f;border-radius:12px;display:grid;place-items:center}
 @media(min-width:760px){.join{grid-template-columns:1fr 1fr;align-items:center}.join .parade{height:auto;flex-wrap:wrap}.parade i{width:25%}}
+.step{display:grid;grid-template-columns:64px 1fr 64px;align-items:center;text-align:center}.step b{font-size:44px;line-height:1}.step button{font-size:30px;min-height:60px}.step button:disabled{opacity:.35}
+dialog>.card{padding:0}
 /* lobby */
 .lobby{display:grid;gap:18px;max-width:980px;margin:auto}
 @media(min-width:760px){.lobby{grid-template-columns:1.2fr 1fr;align-items:start}}
@@ -74,6 +73,7 @@ form{display:grid;gap:16px}
 .rules{display:grid;gap:6px;list-style:none;margin:0;padding:0}.rules li{border-bottom:1px solid var(--line);padding-bottom:6px}.rules li:last-child{border:0;padding:0}
 .rank{display:grid;gap:6px;list-style:none;margin:0;padding:0}.rank li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:8px;align-items:center}.rank i{height:32px}.rank span{position:relative;padding:3px 10px;overflow:hidden;border-radius:9px;white-space:nowrap;text-overflow:ellipsis}.rank span::before{content:"";position:absolute;inset:0;width:var(--w);background:light-dark(#ffd3c8,#8a3a66);z-index:-1;border-radius:9px;transition:width .5s}.rank li{isolation:isolate}
 summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+.teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.teams>*{background:var(--c);color:#2b0f1f;border-radius:14px;padding:10px 12px;font-size:15px;text-align:left}.teams b{display:block;font-size:18px}.mine{background:var(--c);color:#2b0f1f;border-radius:14px;padding:8px 14px;font-weight:600}
 /* overlays */
 #fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:30}#fx s{position:absolute;border-radius:50%;animation:rise var(--t) ease-in forwards}@keyframes rise{to{transform:translate(var(--x),var(--y)) rotate(400deg);opacity:0}}
 .sip{position:fixed;inset:0;z-index:20;width:100%;border-radius:0;background:#ffd23e;color:#2b0f1f;display:grid;place-content:center;justify-items:center;font-size:clamp(60px,20vw,140px);font-weight:700;line-height:1;animation:wipe .35s}.sip i{width:min(50vw,300px);height:min(50vw,300px);animation:tilt .8s ease-in-out infinite alternate}.sip small{font-size:18px;font-weight:500}@keyframes wipe{from{clip-path:circle(0 at 50% 50%)}to{clip-path:circle(100% at 50% 50%)}}@keyframes tilt{to{transform:rotate(-32deg)}}
@@ -84,9 +84,9 @@ dialog{border:0;border-radius:24px;background:var(--pa);color:var(--ink);width:m
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style></head>
 <body>
-<header><b>Drinking Monopoly</b><button id="inv" type="button" hidden>Invite</button><button id="snd" type="button">Sound on</button><button id="menu" type="button">Menu</button></header>
+<header><b>Drinking Monopoly</b><button id="inv" type="button" hidden>Invite</button><button id="menu" type="button">Menu</button></header>
 <main id="app"><div class="join"><div><h1>Drinking Monopoly</h1><p>Setting up the table…</p></div></div></main>
 <div id="net" class="card" role="status" hidden>Reconnecting… your game is safe.</div><div id="over"></div><div id="fx"></div><div id="toast" role="status" hidden></div>
 <dialog id="dlg"></dialog>
-<script src="mqtt.min.js"></script><script src="qrcode.js"></script><script src="sync.js"></script><script src="logic.js"></script><script src="app.js"></script>
+<script src="mqtt.min.js?v=3526461169"></script><script src="qrcode.js?v=3526461169"></script><script src="sync.js?v=3526461169"></script><script src="logic.js?v=3526461169"></script><script src="app.js?v=3526461169"></script>
 </body></html>
