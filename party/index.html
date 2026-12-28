@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Drinking Monopoly</title>
+<meta name="robots" content="noindex"><meta name="description" content="A party board game for up to 16 friends, one phone each."><meta name="theme-color" content="#ff7a66"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ff7a66,#3b1430);--on:light-dark(#2b0f1f,#ffeae2);--pa:light-dark(#fffaf5,#54213f);--ink:light-dark(#2b0f1f,#ffeae2);--dim:light-dark(#745463,#dcb4c4);--line:light-dark(#f0ddd2,#74365a);--go:light-dark(#2b0f1f,#ffd9cc);--goin:light-dark(#fff,#2b0f1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--on);font:17px/1.4 Fredoka,"Trebuchet MS",sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,p{margin:0}h1{font-size:clamp(36px,9vw,52px);line-height:1.02;font-weight:700}h2{font-size:26px;line-height:1.1;font-weight:600}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;min-height:44px;border-radius:14px;padding:8px 14px;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid #2f7df6;outline-offset:2px}
+header{display:flex;align-items:center;gap:4px;max-width:1100px;margin:auto;padding:6px 16px;--claude-color:var(--on)}
+header b{flex:1;font-weight:600}header button{padding:6px 10px;font-size:15px}
+main{max-width:1100px;margin:auto;padding:4px 16px 40px}
+.go{background:var(--go);color:var(--goin);font-weight:600;font-size:19px;min-height:56px;width:100%;transition:transform .12s}.go:active{transform:scale(.96)}.go:disabled{opacity:.4;cursor:default}
+.alt{background:light-dark(#f6e6dc,#6b2c50);color:var(--ink)}
+.card{background:var(--pa);color:var(--ink);border-radius:24px;padding:18px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 120px}
+.dim{color:var(--dim)}.small{font-size:15px}
+input{width:100%;height:54px;border-radius:14px;border:2px solid var(--line);background:light-dark(#fff,#3b1430);padding:0 14px;font-size:19px}
+svg.c{display:block;width:100%;height:100%;overflow:visible}
+.eye{animation:blink 4.2s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes bob{50%{transform:translateY(-9%) rotate(3deg)}}
+/* join */
+.join{display:grid;gap:20px;max-width:980px;margin:auto}
+.parade{display:flex;margin-bottom:14px;justify-content:center;align-items:flex-end;height:clamp(110px,26vw,190px)}
+.parade i{width:clamp(74px,18vw,140px);margin:0 -5px;animation:bob 1.6s ease-in-out infinite}
+form{display:grid;gap:16px}
+.chars{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+.chars button{padding:4px;aspect-ratio:1;min-height:0;position:relative}.chars button[aria-pressed=true]{background:light-dark(#ffd3c8,#8a3a66);animation:pop .3s}.chars .used{opacity:.3}
+.seat{display:grid;grid-template:"t t t" auto "l m r" 64px "b b b" auto/64px 1fr 64px;gap:6px}
+.seat button{background:light-dark(#f6e6dc,#6b2c50);padding:4px}.seat button[aria-pressed=true]{background:var(--go);color:var(--goin)}
+.seat span{grid-area:m;background:light-dark(#d99a63,#8d5a35);color:#2b0f1f;border-radius:12px;display:grid;place-items:center}
+@media(min-width:760px){.join{grid-template-columns:1fr 1fr;align-items:center}.join .parade{height:auto;flex-wrap:wrap}.parade i{width:25%}}
+/* lobby */
+.lobby{display:grid;gap:18px;max-width:980px;margin:auto}
+@media(min-width:760px){.lobby{grid-template-columns:1.2fr 1fr;align-items:start}}
+.table{position:relative;aspect-ratio:1;max-width:560px;width:100%;margin:auto}
+.table .top{position:absolute;inset:23%;background:light-dark(#d99a63,#8d5a35);color:#2b0f1f;border-radius:24px;box-shadow:0 10px 0 light-dark(#b0713e,#643b1f);display:grid;place-content:center;text-align:center}
+.table .top b{font-size:clamp(40px,12vw,68px);line-height:1}
+.guest{position:absolute;width:15%;transform:translate(-50%,-50%);text-align:center;font-size:13px;line-height:1.1;animation:pop .4s}
+.guest i{display:block;width:78%;margin:auto;aspect-ratio:1;animation:bob 1.8s ease-in-out infinite}.guest em{font-style:normal;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@keyframes pop{from{transform:translate(var(--px,0),var(--py,0)) scale(0)}70%{transform:translate(var(--px,0),var(--py,0)) scale(1.15)}}
+.guest{--px:-50%;--py:-50%}
+.stack{display:grid;gap:12px}
+.pick{display:flex;flex-wrap:wrap;gap:6px}.pick button{background:light-dark(#f6e6dc,#6b2c50);display:flex;align-items:center;gap:6px;padding:4px 12px 4px 6px}.pick button i{width:32px;height:32px}.pick button[aria-pressed=true]{background:var(--go);color:var(--goin)}
+/* game */
+.game{display:grid;gap:14px;align-items:start}
+@media(min-width:860px){.game{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+.board{position:relative;width:100%;max-width:min(100%,calc(100vh - 90px));min-width:min(100%,330px);margin:0 auto;aspect-ratio:1;background:var(--pa);border-radius:clamp(14px,3vw,26px);color:var(--ink);box-shadow:0 8px 0 light-dark(#d9503c,#250a1d)}
+.cell{position:absolute;padding:0;min-height:0;border-radius:18%;transform:translate(-50%,-50%);display:grid;place-items:center;color:#fff}
+.cell svg{width:62%;height:62%}
+.cell.on{animation:land .5s;z-index:1;outline:3px solid var(--ink);outline-offset:1px}@keyframes land{40%{transform:translate(-50%,-50%) scale(1.35)}}
+.mid{position:absolute;inset:14.5%;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center}
+.mid .who{width:clamp(64px,19vw,130px);height:clamp(64px,19vw,130px);animation:bob 1.5s ease-in-out infinite}
+.mid p{font-size:clamp(18px,4.6vw,26px);font-weight:600;line-height:1.1}
+.tok{position:absolute;width:8.2%;height:8.2%;margin:-4.1% 0 0 -4.1%;transition:left .17s linear,top .17s linear;z-index:2;pointer-events:none;filter:drop-shadow(0 2px 0 rgba(43,15,31,.35))}
+.tok.hop svg{animation:hop .17s ease-out}.tok.now{z-index:4;width:10.5%;height:10.5%;margin:-5.2% 0 0 -5.2%}@keyframes hop{50%{transform:translateY(-55%) scale(1.12)}}
+.dice{display:flex;gap:18px;perspective:500px;--d:clamp(38px,11vw,62px);height:var(--d)}
+.die{width:var(--d);height:var(--d);position:relative;transform-style:preserve-3d;transition:transform .95s cubic-bezier(.2,.9,.3,1.12)}
+.die div{position:absolute;inset:0;background:#fff;border:2px solid #2b0f1f;border-radius:20%;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:14%;backface-visibility:hidden}
+.die u{background:#e4344e;border-radius:50%;margin:12%}
+.panel{display:grid;gap:12px;align-content:start}
+.play{border-top:10px solid var(--k,#e4344e);animation:deal .45s cubic-bezier(.2,1.3,.5,1);display:grid;gap:14px}@keyframes deal{from{transform:translateY(40px) rotate(-5deg) scale(.85);opacity:0}}
+.play .t{font-size:21px;line-height:1.3;font-weight:500}
+.tag{display:flex;align-items:center;gap:8px;font-weight:600}.tag i{width:30px;height:30px;border-radius:9px;background:var(--k);display:grid;place-items:center;color:#fff;flex:none}.tag svg{width:20px;height:20px}
+.time{height:16px;border-radius:8px;background:var(--line);overflow:hidden}.time i{display:block;height:100%;background:var(--k);border-radius:8px}
+.said p+p{margin-top:2px}.said p:first-child{font-weight:600}
+.rules{display:grid;gap:6px;list-style:none;margin:0;padding:0}.rules li{border-bottom:1px solid var(--line);padding-bottom:6px}.rules li:last-child{border:0;padding:0}
+.rank{display:grid;gap:6px;list-style:none;margin:0;padding:0}.rank li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:8px;align-items:center}.rank i{height:32px}.rank span{position:relative;padding:3px 10px;overflow:hidden;border-radius:9px;white-space:nowrap;text-overflow:ellipsis}.rank span::before{content:"";position:absolute;inset:0;width:var(--w);background:light-dark(#ffd3c8,#8a3a66);z-index:-1;border-radius:9px;transition:width .5s}.rank li{isolation:isolate}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+/* overlays */
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:30}#fx s{position:absolute;border-radius:50%;animation:rise var(--t) ease-in forwards}@keyframes rise{to{transform:translate(var(--x),var(--y)) rotate(400deg);opacity:0}}
+.sip{position:fixed;inset:0;z-index:20;width:100%;border-radius:0;background:#ffd23e;color:#2b0f1f;display:grid;place-content:center;justify-items:center;font-size:clamp(60px,20vw,140px);font-weight:700;line-height:1;animation:wipe .35s}.sip i{width:min(50vw,300px);height:min(50vw,300px);animation:tilt .8s ease-in-out infinite alternate}.sip small{font-size:18px;font-weight:500}@keyframes wipe{from{clip-path:circle(0 at 50% 50%)}to{clip-path:circle(100% at 50% 50%)}}@keyframes tilt{to{transform:rotate(-32deg)}}
+#net{position:fixed;top:8px;left:16px;right:16px;margin:auto;max-width:360px;z-index:41;text-align:center;padding:10px;box-shadow:0 4px 0 rgba(43,15,31,.3)}
+#toast{position:fixed;left:16px;right:16px;bottom:18px;margin:auto;max-width:460px;background:#2b0f1f;color:#fff;border-radius:14px;padding:12px 16px;z-index:40;text-align:center}
+dialog{border:0;border-radius:24px;background:var(--pa);color:var(--ink);width:min(440px,calc(100vw - 32px));padding:18px}dialog::backdrop{background:rgba(43,15,31,.6)}dialog .stack button{width:100%}
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:8px;margin:12px 0}.podium div{flex:0 1 130px;text-align:center;font-weight:600}.podium i{display:block;height:92px;animation:bob 1s ease-in-out infinite}.podium p{background:var(--pa);color:var(--ink);border-radius:16px 16px 0 0;padding:10px 4px;font-size:22px}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<header><b>Drinking Monopoly</b><button id="inv" type="button" hidden>Invite</button><button id="snd" type="button">Sound on</button><button id="menu" type="button">Menu</button></header>
+<main id="app"><div class="join"><div><h1>Drinking Monopoly</h1><p>Setting up the table…</p></div></div></main>
+<div id="net" class="card" role="status" hidden>Reconnecting… your game is safe.</div><div id="over"></div><div id="fx"></div><div id="toast" role="status" hidden></div>
+<dialog id="dlg"></dialog>
+<script src="mqtt.min.js"></script><script src="qrcode.js"></script><script src="sync.js"></script><script src="logic.js"></script><script src="app.js"></script>
+</body></html>
