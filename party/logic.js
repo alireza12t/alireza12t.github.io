@@ -308,6 +308,15 @@ const host = s => s.host&&s.players[s.host]?s.host:ids(s)[0];
 const nm = (s,p) => s.players[p]?s.players[p].name:'Someone';
 const ranked = s => ids(s).sort((a,b)=>(s.pts[b]||0)-(s.pts[a]||0));
 
+// Everyone gets one turn per round, even when a card reverses or shuffles the order.
+// Games that began before this rule: whoever has moved has had a turn.
+const hadOf = s => { if(s.had) return s.had; const h={}; s.order.forEach(p=>{ if(s.trav[p]) h[p]=1 }); return s.order.every(p=>h[p])?{}:h; };
+function upNext(s){ // where the turn goes after the current player, and who has then had a turn this round
+  const n=s.order.length, had={...hadOf(s),[s.order[s.cur]]:1}; if(s.last&&!s.last.counted) had[s.last.by]=1; // a turn finished by a phone still on the older version
+  const at=k=>((s.cur+s.dir*k)%n+n)%n;
+  for(let k=1;k<n;k++) if(!had[s.order[at(k)]]) return {i:at(k),had};
+  return {i:at(1),had:{}};
+}
 function sync(s,start){ // take in late arrivals (on the first house, with 0 points), drop people who left
   for(const p of ids(s)) if(!(p in s.pos)){ const n=[0,0,0,0]; for(const q in s.team) if(s.players[q]) n[s.team[q]]++; s.team[p]=n.indexOf(Math.min(...n)); s.pos[p]=start?s.team[p]*10:0; s.trav[p]=0; s.pts[p]=0; s.order.push(p); }
   s.rules=s.rules.filter(r=>s.players[r.by]);
@@ -317,6 +326,7 @@ function sync(s,start){ // take in late arrivals (on the first house, with 0 poi
     while(i<s.order.length&&!s.players[s.order[i]]) i++;
     const keep=s.order[i]; s.order=s.order.filter(p=>s.players[p]);
     s.cur=keep?s.order.indexOf(keep):0;
+    if(cur&&!s.players[cur]&&s.order.length){ const had=hadOf(s),n=s.order.length; for(let k=0;k<n;k++){ const j=((s.cur+s.dir*k)%n+n)%n; if(!had[s.order[j]]){ s.cur=j; break } } }
     if(cur&&!s.players[cur]&&s.phase==='card'){ s.phase='roll'; s.card=null; }
   }
 }
@@ -354,11 +364,11 @@ function go(s,p,n){
   if(n>0&&Math.floor(s.trav[p]/40)>Math.floor(a/40)){ s.pts[p]+=3; return true; }
 }
 function finish(s,p,lines,sip,now,again){
-  s.done=(s.done||0)+1;
+  s.done=(s.done||0)+1; const nx=upNext(s);
   if(s.done%12===0) lines.push('Water round! Everyone has some water.');
-  s.last={id:s.turn,by:p,title:s.card?s.card.title:'',cat:s.card?s.card.cat:'r',lines,sip:[...new Set(sip)].filter(x=>s.players[x])};
+  s.last={id:s.turn,by:p,title:s.card?s.card.title:'',cat:s.card?s.card.cat:'r',lines,sip:[...new Set(sip)].filter(x=>s.players[x]),counted:1};
   s.card=null; s.phase='roll'; s.turn++; s.votes={};
-  if(!again) s.cur=((s.cur+s.dir)%s.order.length+s.order.length)%s.order.length;
+  if(!again){ s.cur=nx.i; s.had=nx.had; }
   const q=s.order[s.cur]; s.rules=s.rules.filter(r=>r.sticky||r.by!==q||again);
   if(s.ends&&now>=s.ends) s.phase='over';
 }
@@ -380,7 +390,7 @@ function apply(s0,a,me,rand,now){
   if(t==='lobby'){ if(!isHost) return null; const f=fresh(); return Object.assign(f,{seen:s.seen||{},players:s.players,mins:s.mins,star:s.star,host:s.host,local:s.local,ah:s.ah,max:s.max}); }
   if(t==='start'){
     if(!isHost||ids(s).length<2||s.phase==='roll'||s.phase==='card') return null;
-    Object.assign(s,{phase:'roll',team:{},pos:{},trav:{},pts:{},order:[],cur:0,dir:1,turn:now,done:0,rules:[],missions:{},shield:{},seen:s.seen||{},card:null,last:null,move:null,votes:{},ends:s.mins?now+s.mins*6e4:0});
+    Object.assign(s,{phase:'roll',team:{},pos:{},trav:{},pts:{},order:[],had:{},cur:0,dir:1,turn:now,done:0,rules:[],missions:{},shield:{},seen:s.seen||{},card:null,last:null,move:null,votes:{},ends:s.mins?now+s.mins*6e4:0});
     sync(s,true); // people join the teams in turn, so the turn order already alternates between teams
     return s;
   }
@@ -479,6 +489,6 @@ function apply(s0,a,me,rand,now){
   }
   return null;
 }
-const api={H,D,V,CARDS,TEAMS,MAX,LIMIT,seats,fresh,ids,host,ranked,tidy,apply,clone};
+const api={upNext,H,D,V,CARDS,TEAMS,MAX,LIMIT,seats,fresh,ids,host,ranked,tidy,apply,clone};
 if(typeof module!=='undefined') module.exports=api; else root.G=api;
 })(typeof window!=='undefined'?window:globalThis);

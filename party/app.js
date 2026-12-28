@@ -171,7 +171,7 @@ function gameScreen(s){
   const app=$('#app'); if(!$('#board')){ app._h=null; app.innerHTML=`<div class="game">${boardHTML()}<div class="panel" id="panel"></div></div>`; setDice(s.move?s.move.dice:[6,6]); }
   const cur=s.order[s.cur],p=s.players[cur],mine=mineNow(s); if(!p) return;
   put($('#who'),chr(p.ch,s.star===cur)); $('#turn').textContent=peek!=null?G.H[peek][0]:!local()&&cur===me?'Your turn!':p.name; place(cur);
-  const l=s.last,next=s.order[((s.cur+s.dir)%s.order.length+s.order.length)%s.order.length];
+  const l=s.last,next=s.order[G.upNext(s).i];
   let h='';
   if(anim) h=`<section class="card"><h2>${esc(p.name)} rolled ${s.move.dice[0]+s.move.dice[1]}</h2></section>`;
   else if(s.phase==='card') h=cardHTML(s);
@@ -224,11 +224,19 @@ let known='',t0=Date.now(),seenTurn={}; setInterval(()=>{
   if(!S0.order||!['roll','card'].includes(S0.phase)) return;
   const k=S0.turn+S0.phase, now=Date.now(); if(seenTurn.k!==k) seenTurn={k,t:now};
   const cur=S0.order[S0.cur]; if(here(cur)||S0.cover===S0.turn) return;
-  const g=S0.phase==='card'?GRACE.card:S0.away&&S0.away[cur]?GRACE.again:GRACE.roll, from=Math.max(seenTurn.t,now-db.age(cur)*1000,t0), left=Math.ceil(g-(now-from)/1000), e=$('#cd');
+  const g=S0.phase==='card'?GRACE.card:S0.away&&S0.away[cur]&&db.age(cur)>180?GRACE.again:GRACE.roll, from=Math.max(seenTurn.t,now-db.age(cur)*1000,t0), left=Math.ceil(g-(now-from)/1000), e=$('#cd');
   if(e) e.textContent=left>0?`Their turn is skipped in ${left} seconds, with no penalty.`:'Skipping…';
   // only a phone that is surely online itself may do it, and they take turns so it happens once
   if(db.up()&&db.age(myBeat())<15&&left<=-1.5*Math.max(0,on.indexOf(me))) send({type:'pass',turn:S0.turn,auto:true});
 },1000);
+// pick up a newer version of the game by itself, so nobody has to be told to reload. Seats and points are kept.
+const mySrc=(document.querySelector('script[src*="app.js?v="]')||{}).src; let looked=Date.now();
+async function newer(){
+  if(!mySrc||local()||document.hidden||Date.now()-looked<45e3) return; looked=Date.now();
+  try{ const m=(await (await fetch(location.pathname,{cache:'no-store'})).text()).match(/app\.js\?v=\w+/);
+    if(m&&!mySrc.endsWith(m[0])&&!anim&&mode==='db'&&!$('#dlg').open&&!/INPUT/.test(document.activeElement.tagName)&&!(S0&&S0.phase==='card'&&mineNow(S0))) location.reload() }catch{}
+}
+setInterval(newer,6e4); document.addEventListener('visibilitychange',newer);
 // keep the screen on while playing, where the browser allows it
 let lock; const awake=async()=>{ try{ if(!document.hidden&&(!lock||lock.released)) lock=await navigator.wakeLock?.request('screen') }catch{} }; addEventListener('click',awake); document.addEventListener('visibilitychange',()=>lock&&awake());
 setInterval(()=>{ const e=$('#time'); if(!e||!timer) return; const f=Math.max(0,1-(Date.now()-timer.t)/timer.s/1000); e.hidden=false; e.firstChild.style.width=f*100+'%'; if(!f&&!timer.done){timer.done=1;tune([784,392]);toast("Time's up!")} },100);
