@@ -57,7 +57,7 @@ async function boot(){
   if(mode==='local') return;
   if(!db){ mode='none'; if(saved&&store.get('dm-mode')==='local') openLocal(); else render(); return; }
   if(store.get('dm-mode')==='local'&&saved){ openLocal(); return; }
-  mode='db'; const late=setTimeout(()=>toast('Slow connection. Still trying…'),10000);
+  mode='db'; const late=setTimeout(()=>{ if(!live.p) put($('#app'),`<div class="join"><div>${parade()}<h1>Drinking Monopoly</h1></div><div class="card stack"><h2>Can't reach the table yet</h2><p>Still trying. If you're on the bar's Wi-Fi, switch to mobile data.</p><button class="go" data-a="local">Play on one phone instead</button></div></div>`) },9000);
   const dead=()=>{clearTimeout(late);toast('Connection lost. Reload the page to get back in.')};
   const all=q=>Object.fromEntries(q.docs.map(d=>[d.id,d.data()]));
   db.doc('game/state').onSnapshot(d=>{ if(mode!=='db')return; if(!d.metadata.fromCache){live.g=true;clearTimeout(late)} game=d.exists?d.data():null; update() },dead);
