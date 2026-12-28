@@ -7,44 +7,44 @@
 const H = [ // name, category, kind, text, seconds, extra
 ['Welcome to the party','r','fx','Everyone raises a glass. Cheers!',0,'plus1all'],
 ['Wild card','w','deck','',0,'wild'],
-['Make me laugh','d','duel','Pick someone. You have 20 seconds to make them laugh, no touching. If they crack, you win.',20],
+['Make me laugh','d','duel','Pick someone and make them laugh in 20 seconds, no touching. {v} If they crack, you win.',20],
 ['Most likely to','g','deck','',0,'most'],
-['Rock paper scissors','d','duel','Pick a rival. Best of three. The winner also jumps 2 spaces.',0,'fwd2'],
+['Rock paper scissors','d','duel','{v} The winner also jumps 2 spaces.',0,'fwd2'],
 ['Truth card','t','deck','',0,'truth'],
-['Rule maker','c','rule','Make up a silly rule for the whole table. It stays until someone else lands here.',0,'sticky'],
-['Impression','s','do','Impersonate someone at the table, kindly. The table has 30 seconds to guess who.',30],
+['Rule maker','c','rule','Make a silly rule for the whole table. It stays until someone else lands here. Need an idea? {v}',0,'sticky'],
+['Impression','s','do','{v} The table has 30 seconds to guess.',30],
 ['Lucky roll','l','fx','Lucky you. Roll again!',0,'again'],
 ['Secret mission','t','mission','A mission just for you. Finish it without getting caught, then claim it on a later turn.',0],
-['Five seconds','s','do','The player on your left picks a category. Name three things in it in five seconds.',5],
+['Five seconds','s','do','Five seconds, three answers. Name three {v}.',5],
 ['Chaos card','c','deck','',0,'chaos'],
-['The twins','g','duel','Pick a partner. The table asks three "this or that" questions and you both answer at once. All three match: you win. Otherwise your partner wins.',30],
-['Forbidden word','c','rule','Ban a common word until your next turn. Anyone who says it takes a sip.',0,'word'],
-['Story time','s','do','Your funniest or most embarrassing story, in 30 seconds.',30],
+['The twins','g','duel','Pick a partner. You both answer at once: {v} All three match: you win. Otherwise your partner wins.',30],
+['Forbidden word','c','rule','Ban a word until your next turn. Anyone who says it takes a sip. {v}',0,'word'],
+['Story time','s','do','Thirty seconds, one true story: {v}',30],
 ['Switcheroo','c','swap','Swap places on the board with any player who says yes.',0],
 ['Duel card','d','deck','',0,'duel'],
-['Two truths, one lie','t','do','Say three things about yourself. Everyone who guesses the lie wrong takes a sip.',45],
-['The roast','s','duel','Pick a willing friend and trade one harmless joke each. The table picks the funnier one.',45],
+['Two truths, one lie','t','do','Say three things about {v}: two true, one a lie. Everyone who guesses wrong takes a sip.',45],
+['The roast','s','duel','Pick a willing friend and trade one harmless joke each about {v}. The table picks the funnier one.',45],
 ['Recovery zone','r','fx','Water for the whole table. Relax for a minute.',0,'plus1'],
 ['Team battle','g','deck','',0,'group'],
-['Staring contest','d','duel','Pick a rival. First to blink or laugh loses.',0],
-['Hot seat','t','do','The table fires three quick, light questions at you.',45],
-['Alphabet battle','d','duel','Pick a rival and a category. Take turns: A, then B, then C. The first to freeze loses.',60],
+['Staring contest','d','duel','Pick a rival for a staring contest. {v}',0],
+['Hot seat','t','do','Three quick ones: {v}',45],
+['Alphabet battle','d','duel','Pick a rival. Take turns naming {v}, one for A, then B, then C. The first to freeze loses.',60],
 ['Immunity','l','fx','A shield. Use it to dodge one card later.',0,'shield'],
 ['Reverse gear','c','fx','Turns now go the other way round.',0,'rev'],
 ['Group card','g','deck','',0,'group'],
-['Compliment roulette','s','do','Give {rnd} one genuine compliment.',30],
-['Movie master','s','do','Describe a movie terribly, without naming it. The table guesses.',45],
+['Compliment roulette','s','do','For {rnd}: {v}',30],
+['Movie master','s','do','Describe {v} terribly, without naming it. The table guesses.',45],
 ['Secret mission','t','mission','A mission just for you. Finish it without getting caught, then claim it on a later turn.',0],
 ['Would you rather','g','deck','',0,'ab'],
-['Lightning round','g','do','Pick a category and go round the table fast. Whoever repeats or freezes takes a sip.',60],
+['Lightning round','g','do','Go round the table fast: {v}. Whoever repeats or freezes takes a sip.',60],
 ['Chaos card','c','deck','',0,'chaos'],
-['Silent charades','s','do','Act out a movie, animal or job without leaving your seat.',45],
+['Silent charades','s','do','Stay in your seat and act out {v}. No sounds.',45],
 ['Partner in crime','l','pick','Pick a buddy until your next turn. When one of you sips, so does the other.',0],
 ['The prediction','g','guess','Everyone guesses: will the next two dice add up to 7 or more?',0],
 ['Truth card','t','deck','',0,'truth'],
-['Memory master','t','do','Name three things you learned about other players tonight.',30],
+['Memory master','t','do','Quick test: {v}',30],
 ['Mystery reward','l','fx','A present, just for you.',0,'mystery'],
-['Final cheers','r','do','Lead the table in a toast. Make it a good one.',30],
+['Final cheers','r','do','Lead the table in a toast to {v}.',30],
 ];
 const D = {
 wild: [ // text, seconds
@@ -64,10 +64,48 @@ wild: [ // text, seconds
 ['Leave a one-star review of tonight, out loud.',30],
 ['Explain how a fridge works, with total confidence.',30],
 ['Say one sentence in the accent the table picks.',20],
-['Give a breakup speech to your phone.',30],
+['Give a farewell speech to your phone.',30],
 ['Name one thing you like about every person on your team.',40],
 ['Sing any song title as if it is opera.',20],
 ['Find something in common with the person farthest from you. If you cannot, you both sip.',60],
+['Give a motivational speech to your glass.',30],
+['Explain your last online order like a crime confession.',30],
+['Do a slow clap that the whole table must join.',30],
+['Announce the next player like a boxing referee.',30],
+['Sell the seat you are sitting on.',30],
+['Give everyone on your team a superhero name.',30],
+['Do your best robot, sitting down.',30],
+['Read a drinks menu, or any text, as a love letter.',30],
+['Invent a holiday and explain how people celebrate it.',30],
+['Say three nice things about a food you hate.',30],
+['Give the table a safety briefing like cabin crew.',30],
+['Speak like a pirate until this card is over, and explain your plans for tomorrow.',30],
+['Make up a rhyme about the player opposite.',30],
+['Pretend to accept an award. Thank at least four people here.',30],
+['Explain the rules of a sport you do not understand.',30],
+['Tell a ghost story in which the ghost is very polite.',30],
+['Describe the taste of water like a wine expert.',30],
+['Invent a new word and use it in a sentence.',30],
+['Give the table a tour of an imaginary house you live in.',30],
+['Do a dramatic pause, then say something completely ordinary.',30],
+['Name a song for every person on your team.',30],
+['Apologise to a piece of furniture.',30],
+['Introduce yourself to the table as if it is your first day at a new school.',20],
+['Hold eye contact with the player opposite for 20 seconds. No talking.',20],
+['Compliment yourself out loud until the time runs out. No jokes, no "but".',20],
+['Sing the chorus of any song, alone, with no music.',20],
+['Everyone goes silent and looks at you. Say nothing until the time runs out.',20],
+['Let the table pick a word. Give a serious speech about it straight away.',20],
+['Tell the table one thing you are really good at, and do not play it down.',20],
+['Say one kind, honest sentence to three different players, looking at them.',20],
+['Laugh out loud, on your own, for ten seconds. Nobody may help you.',20],
+['Do a dance move from your chair while everybody watches.',20],
+['Ask the table for one honest tip about your personality. Answer only "thank you".',20],
+['Wave at everyone at the table, one by one, and say their name.',20],
+['Tell a joke you know is bad. Do not explain it and do not apologise.',20],
+['Read the last thing you typed in any chat, like a news headline.',20],
+['Speak for the full time without saying "um", "like" or "so". The table picks the topic.',20],
+['Give the player opposite a formal handshake through the air and a welcome speech.',20],
 ],
 truth: [
 ['What is the worst purchase you have ever defended?',30],
@@ -88,6 +126,38 @@ truth: [
 ['What is a hill you will happily die on?',30],
 ['Who at this table would you call if you were locked out at 3 am, and why?',30],
 ['What is the best advice you have ever ignored?',30],
+['What is the strangest thing you have ever eaten?',30],
+['What do you do when nobody is watching?',30],
+['Which film can you quote almost by heart?',30],
+['What is your most irrational fear?',30],
+['What is the best compliment you have ever received?',30],
+['What is something you were wrong about for years?',30],
+['Which tiny thing makes your day better?',30],
+['What would your friends say is your catchphrase?',30],
+['What is the most useless thing you own and refuse to throw away?',30],
+['What small thing would you change about this week?',30],
+['What is your go-to excuse for leaving early?',30],
+['Which song reminds you of being sixteen?',30],
+['What is the kindest thing a stranger has done for you?',30],
+['What is the worst day out you can laugh about now?',30],
+['What are you secretly competitive about?',30],
+['What would you eat as your last meal?',30],
+['What did you once spend far too long trying to win?',30],
+['Which household task do you avoid at all costs?',30],
+['What is a talent you wish you had?',30],
+['What is the first thing you would do as mayor of this city?',30],
+['Which fictional world would you move to?',30],
+['What is the bravest thing you have ever done?',30],
+['What makes you instantly like someone?',30],
+['What is the oldest message you never answered?',30],
+['What do you worry people think when they first meet you?',30],
+['When did you last feel awkward, and what did you do about it?',30],
+['What do you practise saying in your head before a phone call?',30],
+['What is a conversation you replayed in your head for days?',30],
+['Which person here did you read wrong at first, in a good way?',30],
+['What do you do when you forget the name of someone you are talking to?',30],
+['What would you do more often if nobody could judge you?',30],
+['What is something you would like to be asked about more?',30],
 ],
 duel: [
 ['Thumb-free war: both name animals in turn. First to repeat or freeze loses.',45],
@@ -102,6 +172,18 @@ duel: [
 ['Both draw a cat on your phone with your eyes closed. The table picks the better cat.',30],
 ['Questions only: hold a conversation using nothing but questions. First slip loses.',45],
 ['Guess how many people are in this bar. The table counts. Closest wins.',30],
+['Take turns naming things that are round. First to repeat or freeze loses.',40],
+['Both tell a one-sentence horror story. The table picks the scarier one.',40],
+['Both invent an ad slogan for water. The table picks.',40],
+['Take turns making animal sounds, no repeats. First to run out loses.',40],
+['Take turns saying a word that starts with the last letter of the one before. First to freeze loses.',40],
+['Both do your best evil laugh. The table picks.',40],
+['Without a clock, say stop when you think 15 seconds have passed. Closest wins. A friend keeps time.',40],
+['Both sell the same coaster to the table. The better seller wins.',40],
+['Both freeze like statues. First to move loses.',40],
+['Take turns singing a line with the word "love". First to run out loses.',40],
+['Both keep a straight face while the other describes a sandwich passionately. First to laugh loses.',40],
+['Take turns naming famous people with the same first letter. First to freeze loses.',40],
 ],
 group: [
 ['side','Categories: you pick the topic. Teams take turns until only one is left.',60],
@@ -122,6 +204,36 @@ group: [
 ['never','Never have I ever googled myself.'],
 ['never','Never have I ever said "on my way" from my bed.'],
 ['never','Never have I ever re-gifted a present.'],
+['side','Name that tune: one player whistles. The first team to name it wins.',45],
+['side','Each team makes a human orchestra: four sounds, one song. Clap for the best.',45],
+['side','Each team lists countries that start with C in 30 seconds. The longest list wins.',45],
+['side','Every team has one minute to write the best rhyme about tonight.',45],
+['side','The first team to show a photo of the sea on a phone wins.',45],
+['side','Each team picks a champion to say the alphabet fastest.',45],
+['side','Each team invents a cocktail for a cartoon character. Clap for the best.',45],
+['side','The first team in which everybody has a coin, a key and a receipt on the table wins.',45],
+['side','Each team does a five-second frozen movie scene, seated. Clap for the best.',45],
+['side','The first team to find two members with the same birthday month wins.',45],
+['side','Each team picks one person to hold a single note. The longest note wins.',45],
+['do','Send a clap round the whole table. If it stops, whoever stopped it sips.',45],
+['do','Everyone says their name backwards. If you cannot, sip.',45],
+['do','Tell a story as a table, three words per person.',45],
+['do','Everyone swaps one fact with someone they have not talked to yet.',45],
+['do','Do a seated wave round the table, three times, faster each time.',45],
+['do','Everyone shows the third photo in their camera roll, or sips.',45],
+['never','Never have I ever pretended to have seen a famous film.'],
+['never','Never have I ever sung loudly when I thought nobody was home.'],
+['never','Never have I ever sent a message to the wrong person.'],
+['never','Never have I ever forgotten a name seconds after hearing it.'],
+['never','Never have I ever cried at a cartoon.'],
+['never','Never have I ever walked into a glass door.'],
+['never','Never have I ever worn something with the price tag still on.'],
+['never','Never have I ever waved back at someone who was not waving at me.'],
+['never','Never have I ever eaten something off the floor.'],
+['never','Never have I ever watched a whole series in one weekend.'],
+['do','Everyone looks at the player on their right for 15 seconds without laughing. Whoever laughs first sips.',20],
+['do','Total silence for 20 seconds. The first person to make a sound sips.',20],
+['do','Everyone says one nice thing to the person opposite, all at the same time.',20],
 ],
 star: [ // only in the pack when a birthday star is chosen
 ['do','Everyone tells {star} one thing they should do this year. {star} picks a favourite.',60],
@@ -129,8 +241,8 @@ star: [ // only in the pack when a birthday star is chosen
 ['side','Birthday quiz: {star} asks one question about their own life. The first team to get it right wins.',45],
 ['do','Tell the table your best {star} story, or how you met.',45],
 ],
-most: ['Who is most likely to become famous by accident?','Who is most likely to survive a zombie apocalypse?','Who is most likely to fall asleep at their own party?','Who is most likely to talk their way out of a parking ticket?','Who is most likely to adopt five dogs in one day?','Who is most likely to cry at an advert?','Who is most likely to win a cooking show?','Who is most likely to get lost with the map open?','Who is most likely to reply three weeks later?','Who is most likely to order for the whole table?','Who is most likely to start a cult by mistake?','Who is most likely to bring a spreadsheet on holiday?','Who is most likely to befriend the bartender?','Who is most likely to be the last one to leave tonight?'],
-ab: [['Fight one horse-sized duck','Fight a hundred duck-sized horses'],['Always speak in rhyme','Always sing instead of speaking'],['Know every language','Talk to animals'],['Have a rewind button','Have a pause button'],['Never use a phone again','Never eat cheese again'],['Always be 20 minutes late','Always be two hours early'],['Have spaghetti for hair','Sweat maple syrup'],['Give a speech to 10,000 people','Sit in silence with one person for 5 hours'],['Only whisper','Only shout'],['Live in a treehouse','Live on a boat'],['Know how it all ends','Never know'],['Have theme music everywhere','Have a narrator everywhere']],
+most: ['Who is most likely to become famous by accident?','Who is most likely to survive a zombie apocalypse?','Who is most likely to fall asleep at their own party?','Who is most likely to talk their way out of a parking ticket?','Who is most likely to adopt five dogs in one day?','Who is most likely to cry at an advert?','Who is most likely to win a cooking show?','Who is most likely to get lost with the map open?','Who is most likely to reply three weeks later?','Who is most likely to order for the whole table?','Who is most likely to become a legend by mistake?','Who is most likely to bring a spreadsheet on holiday?','Who is most likely to befriend the bartender?','Who is most likely to be the last one to leave tonight?','Who is most likely to win a game show?','Who is most likely to get a tattoo on a whim?','Who is most likely to move to another country next year?','Who is most likely to cry from laughing tonight?','Who is most likely to lose their phone while holding it?','Who is most likely to become a millionaire and tell nobody?','Who is most likely to argue with a sat nav?','Who is most likely to eat dessert first?','Who is most likely to run a marathon without training?','Who is most likely to have a secret twin?','Who is most likely to be late to their own wedding?','Who is most likely to talk to plants?','Who is most likely to befriend a ghost?','Who is most likely to write a book about this group?'],
+ab: [['Fight one horse-sized duck','Fight a hundred duck-sized horses'],['Always speak in rhyme','Always sing instead of speaking'],['Know every language','Talk to animals'],['Have a rewind button','Have a pause button'],['Never use a phone again','Never eat cheese again'],['Always be 20 minutes late','Always be two hours early'],['Have spaghetti for hair','Sweat maple syrup'],['Give a speech to 10,000 people','Sit in silence with one person for 5 hours'],['Only whisper','Only shout'],['Live in a treehouse','Live on a boat'],['Know how it all ends','Never know'],['Have theme music everywhere','Have a narrator everywhere'],['Always have wet socks','Always have a popcorn shell in your teeth'],['Only eat breakfast food','Never eat breakfast food again'],['Have a tiny elephant','Have a giant hamster'],['Speak to your past self','Speak to your future self'],['Be the funniest person in the room','Be the smartest person in the room'],['Live without music','Live without films'],['Always win arguments','Always find a parking spot'],['Fight a goose every morning','Fight a bear once'],['Have a personal chef','Have a personal driver'],['Laugh at every sad moment','Cry at every joke'],['Travel to the past','Travel to the future'],['Have fingers for toes','Have toes for fingers']],
 chaos: [ // kind, text, seconds, extra
 ['fx','The leader slips back 3 spaces.',0,'leaderback'],
 ['fx','Whoever has the fewest points gets 3 more.',0,'lastup'],
@@ -144,10 +256,48 @@ chaos: [ // kind, text, seconds, extra
 ['auto','No first names until your next turn. Anyone who uses one sips.'],
 ['auto','Drinks in the other hand until your next turn. Anyone caught with the wrong hand sips.'],
 ['auto','No pointing until your next turn. Anyone who points sips.'],
+['auto','Everyone must whisper until your next turn. Anyone too loud sips.'],
+['auto','Nobody may say a number until your next turn. Anyone who does sips.'],
+['auto','Everyone starts sentences with "Honestly" until your next turn. Forget it and sip.'],
+['auto','Nobody may cross their arms until your next turn. Anyone who does sips.'],
+['auto','Everyone says "cheers" when you do until your next turn. The last one sips.'],
+['auto','Nobody may say "I" until your next turn. Anyone who does sips.'],
+['auto','Whenever you touch your nose, everyone copies you until your next turn. The last one sips.'],
+['auto','No laughing at your own jokes until your next turn. Anyone who does sips.'],
+['auto','Everyone must smile with no teeth until your next turn. Anyone who forgets sips.'],
+['auto','Nobody may say "sorry" until your next turn. Anyone who does sips.'],
+['auto','Everyone must look at the person they are talking to until your next turn. Look away and sip.'],
+['auto','Nobody may say your name until your next turn. Anyone who does sips.'],
+['auto','Everyone hums before they speak until your next turn. Forget it and sip.'],
+['auto','Nobody may put an elbow on the table until your next turn. Anyone who does sips.'],
+['auto','Everyone says "thank you" after they sip until your next turn. Forget it and sip again.'],
+['auto','Nobody may say "really" until your next turn. Anyone who does sips.'],
 ],
-mission: ['Get three different people to say the word "exactly".','Get someone to explain something you already know.','Start a round of applause.','Get two people to swap seats.','Get someone to show you a photo of a pet.','Copy one person\'s posture for two minutes without them noticing.','Make someone say "wait, what?".','Get someone to sing at least four words.','Use the word "pineapple" three times in normal conversation.','Get someone to tell you their middle name.','Convince the player opposite that you have met someone famous.','Get three people to look at the ceiling.','Get someone to teach you a word in another language.','Get a high score on nothing: make someone say "well done" to you.','Start a toast that at least five people join.','Get someone to finish your sentence.'],
+mission: ['Get three different people to say the word "exactly".','Get someone to explain something you already know.','Start a round of applause.','Get two people to swap seats.','Get someone to show you a photo of a pet.','Copy one person\'s posture for two minutes without them noticing.','Make someone say "wait, what?".','Get someone to sing at least four words.','Use the word "pineapple" three times in normal conversation.','Get someone to tell you their middle name.','Convince the player opposite that you have met someone famous.','Get three people to look at the ceiling.','Get someone to teach you a word in another language.','Get a high score on nothing: make someone say "well done" to you.','Start a toast that at least five people join.','Get someone to finish your sentence.','Get someone to give you a high five.','Get two people to argue about food.','Make someone repeat the same sentence twice.','Get someone to tell you their favourite word.','Get three people to nod at the same time.','Get someone to guess your age or shoe size.','Convince someone that today is a strange national holiday.','Get someone to do an impression without a card asking for it.','Get someone to say "that is a good question".','Say something in rhyme without anyone pointing it out.','Get someone to show you their lock screen.','Get a person to look up a fact on their phone for you.','Get someone to recommend you a film.','Get two people who just met to find a shared hobby.'],
 };
-const CARDS = D.wild.length+D.truth.length+D.duel.length+D.group.length+D.star.length+D.most.length+D.ab.length+D.chaos.length+D.mission.length;
+// Every house has its own pool, so two people who land on the same house get different questions.
+const V = {
+'Make me laugh':['Use only sound effects.','Use only your face.','Use your worst joke.','Talk like a very serious newsreader.','Tell them about your day as if it were a tragedy.','Pretend to be their boss.','Speak only in made-up words.','Whisper everything.','Describe their drink as if you are in love with it.','Do your best animal noises.','Read out the last text you sent, dramatically.','Pretend you are a sat nav guiding them to the bathroom.','Laugh at them first and do not stop.','Give them a pep talk for opening a door.','Act like a cat that wants their drink.','Interview them as if they just won an Olympic medal.'],
+'Rock paper scissors':['Pick a rival. Rock paper scissors, best of three.','Pick a rival. Rock paper scissors, but you both say what you will throw first. Lying is allowed.','Pick a rival. Rock paper scissors with your eyes closed. The table calls it.','Pick a rival. Rock paper scissors where the losing hand wins.','Pick a rival. Rock paper scissors with your other hand, best of three.','Pick a rival. Odds or evens: call one, then both show fingers on three.','Pick a rival. Both show 1 to 5 fingers. The higher number wins, but if you are only one apart, the lower wins.','Pick a rival. Bear, ninja, cowboy: bear beats ninja, ninja beats cowboy, cowboy beats bear. Full acting, sitting down.','Pick a rival. Rock paper scissors, sudden death. One round only.','Pick a rival. Rock paper scissors, first to three, as fast as you can.','Pick a rival. A coin toss. Your rival calls it.','Pick a rival. Think of a number from 1 to 20. A friend picks a secret one, and the closest wins.','Pick a rival. Rock paper scissors in slow motion.','Pick a rival. The table picks your first throw for you. Then play best of three.','Pick a rival. Guess which hand hides the coin, one try each until someone is wrong.','Pick a rival. Rock paper scissors while staring into each other\'s eyes. Look down and you lose.'],
+'Impression':['Impersonate someone at the table, kindly.','Impersonate a famous singer without singing their songs.','Impersonate a cartoon character.','Impersonate a film villain.','Impersonate a teacher everyone has had.','Impersonate a famous athlete.','Impersonate a world leader from history.','Impersonate a type of person you meet at the airport.','Impersonate a superhero on their day off.','Impersonate an actor by saying one ordinary sentence.','Impersonate a kind of dog.','Impersonate a famous TV chef.','Impersonate someone at the gym.','Impersonate an app or a gadget.','Impersonate a reality show contestant.','Impersonate a character from a children\'s story.'],
+'Five seconds':['things you find in a bathroom','pizza toppings','reasons to be late','animals with stripes','things that are always cold','famous Toms','excuses to leave a party','things you should not say at a wedding','board games','words that rhyme with "bar"','things you lose all the time','capital cities','things in a handbag','dance moves','sandwich fillings','things that smell great','jobs with a uniform','things you can break','fictional wizards','sports without a ball'],
+'The twins':['cats or dogs? Beach or mountains? Sweet or salty?','early bird or night owl? Tea or coffee? Call or text?','summer or winter? Train or plane? Window or aisle?','pizza or burgers? Cinema or sofa? City or countryside?','book or film? Shower or bath? Spicy or mild?','past or future? Fame or money? Loud or quiet?','pancakes or waffles? Sneakers or boots? Plan or improvise?','karaoke or dancing? Rain or snow? Sunrise or sunset?','ketchup or mayo? Museum or theme park? Big party or small dinner?','invisible or able to fly? Lion or shark? Space or deep sea?','cook or order in? Taxi or walk? Chocolate or vanilla?','comedy or horror? Gold or silver? Left or right?','camping or hotel? Morning shower or evening shower? Milk or dark chocolate?','save or spend? Lead or follow? Truth or dare?','the nineties or the noughties? Drums or guitar? Cheese or dessert?'],
+'Story time':['your funniest travel disaster.','the worst haircut you ever had.','a time you got completely lost.','a time you laughed when you really should not have.','the strangest job or task you were ever given.','your most dramatic encounter with an animal.','a time technology betrayed you.','the worst meal you ever cooked.','something you did as a kid that your family still brings up.','a time you were mistaken for someone else.','your worst first day of anything.','a lie that got out of hand.','the best night out that was never planned.','a time you broke something and hid it.','the most awkward wave, hug or handshake of your life.','a time you were far too confident.','a gift that went badly wrong.','the closest you have come to being famous.'],
+'Two truths, one lie':['yourself','your childhood','your travels','your job or studies','your family','food you have eaten','your school days','celebrities you have met or seen','your hidden talents','your phone','your fears','things you have won','places you have slept','your first times','things you own','sports you have tried'],
+'The roast':['each other\'s texting style','each other\'s taste in music','each other\'s cooking','how each of you dances','each other\'s drink order','how late each of you always is','each other\'s driving, or lack of it','each other\'s phone habits','each other\'s laugh','each other\'s holiday photos','how each of you behaves before breakfast','each other\'s sense of direction','what each of you would be like as a teacher','how each of you would last in the wild','each other\'s group chat behaviour'],
+'Staring contest':['First to blink or laugh loses.','The table may tell jokes. First to laugh loses.','You both have to smile the whole time. First to blink loses.','You both have to look furious. First to laugh loses.','Both hum the same song. First to blink or laugh loses.','Raise one eyebrow each. First to drop it or laugh loses.','Take turns saying "potato" very seriously. First to laugh loses.','Both puff out your cheeks. First to laugh or let go loses.','Compliment each other the whole time. First to laugh or look away loses.','Both make a fish face. First to laugh loses.','Nod slowly in time together. First to laugh or stop loses.','Take turns naming vegetables in a very dramatic voice. First to laugh loses.','Nobody else may talk. First to blink, laugh or look away loses.','Pretend you are cowboys at high noon. First to blink or laugh loses.'],
+'Hot seat':['last thing you googled? Worst habit? Dream dinner guest?','favourite smell? Biggest pet peeve? Song for your entrance?','most used emoji? Last lie you told? Food you could eat daily?','best purchase under 20 dollars? Celebrity best friend? Hidden fear?','worst fashion phase? Best holiday? Last time you cried?','first concert? Most overrated city? Superpower for one day?','nickname you hated? Best advice you got? Guilty pleasure show?','what would you save from a fire? Worst gift you got? Best gift you gave?','your karaoke song? A word you always misspell? Your perfect Sunday?','last photo you took? A skill you fake? A food you pretend to like?','first best friend? Weirdest dream? Best thing about this year?','what would you do with a free year? Worst job? Best friend\'s best quality?','what do you collect? What do you always forget? What are you proud of?','a rule you always break? A smell you hate? A place you would move to?','your villain name? Your last impulse buy? Your oldest piece of clothing?','what makes you laugh every time? What bores you? What would your talk show be called?'],
+'Alphabet battle':['animals','foods','first names','cities','brands','film titles','jobs','things in a house','countries or places','songs or bands','things you can wear','things in a supermarket','fictional characters','words for a bad holiday','things you find outdoors'],
+'Compliment roulette':['one genuine compliment.','something they do better than you.','a compliment in the style of a poem.','the award they deserve, and why.','something you noticed about them tonight.','a compliment, but whispered like a secret.','what they would be famous for.','a compliment as a sports commentator.','which film hero they remind you of, and why.','a compliment that uses the word "volcano".','one thing you would trust them with.','a five-star review of them as a friend.','what their superpower is.','a compliment in a royal voice.','the best thing about sitting at a table with them.'],
+'Movie master':['a movie','a superhero movie','an animated movie','a romantic movie','a horror movie','a movie from before you were born','a TV series','a movie everyone here has seen','a movie you hate','a famous book','a video game','a fairy tale','a movie using only five words','a movie from the villain\'s point of view','a movie as if it were a boring work meeting','a TV show for kids'],
+'Lightning round':['cocktails and drinks','things you say to a dog','reasons to call in sick','car brands','things that are yellow','ice cream flavours','famous couples','words for being tired','things in this room','dances','bad names for a boat','breakfast foods','Disney characters','things you do on a plane','football teams or players','musical instruments','things that make noise at night','kinds of cheese'],
+'Silent charades':['a movie of your choice','making a cocktail with far too much confidence','a penguin at a job interview','losing a sock in the washing machine','an astronaut eating soup','assembling flat-pack furniture','a DJ whose music stopped','a dentist who is scared of teeth','trying to open a jar','a cat seeing a cucumber','taking a selfie on a roller coaster','a spider on your steering wheel','a waiter carrying too much','walking a dog that is stronger than you','parallel parking with people watching','eating something that is much too hot','a magician whose trick fails'],
+'Memory master':['name three things you learned about other players tonight.','name five people at this table and what they are drinking.','close your eyes. What is the player on your left wearing?','name the last four houses anyone landed on.','name the drink characters of four other players.','repeat a joke or story someone told tonight, in ten seconds.','name everyone on your team without looking.','who are the last three people who had a turn?','say who arrived first and who arrived last tonight.','close your eyes and point at four people as the table calls their names.','name three rules or cards that made people sip tonight.','say the names of the four people nearest to you, backwards order.','what was the last question somebody else got?','name three players whose job or studies you know.'],
+'Final cheers':['friendship','the person who came the farthest tonight','the bad idea that turned out well','the bar staff','someone who could not be here','everyone who is working tomorrow','the best thing that happened this year','bad dancing','good neighbours at this table','whoever is losing right now','the next adventure','old friends and new ones','the group chat','the designated drivers and water drinkers','being exactly this age'],
+'Rule maker':['Drink with your little finger out.','Say "cheers" before every sentence.','No saying "yes" or "no".','Bow before you roll.','Nobody says the word "drink".','Talk about yourself by name.','Clap when anyone scores.','Toast a new country with every sip.','Phones face down unless it is your turn.','Everyone calls each other "captain".','Answer questions with a question.','Sing the last word of every sentence.','Point with your elbow only.','Thank your glass after every sip.'],
+'Forbidden word':['Try a name.','Try a drink.','Try a filler word, like "like".','Try "sorry".','Try a number.','Try a word you heard in the last minute.','Try "what".','Try "okay".','Try a colour.','Try something everybody is holding.','Try "me".','Try "turn".','Try "no".','Try the name of this bar.','Try "yes".','Try "you".','Try "phone".','Try "drink".','Try "really".','Try the name of the player opposite.','Try a food.'],
+};
+const CARDS = Object.values(V).reduce((n,a)=>n+a.length,0)+D.wild.length+D.truth.length+D.duel.length+D.group.length+D.star.length+D.most.length+D.ab.length+D.chaos.length+D.mission.length;
 const TEAMS = ['Lemon','Cherry','Mint','Berry']; // the game deals people into teams
 const MAX = 16, LIMIT = 20; // seats by default, and the most an admin can set
 const seats = s => s.max||MAX;
@@ -158,8 +308,8 @@ const host = s => s.host&&s.players[s.host]?s.host:ids(s)[0];
 const nm = (s,p) => s.players[p]?s.players[p].name:'Someone';
 const ranked = s => ids(s).sort((a,b)=>(s.pts[b]||0)-(s.pts[a]||0));
 
-function sync(s){ // take in late arrivals, drop people who left
-  for(const p of ids(s)) if(!(p in s.pos)){ const n=[0,0,0,0]; for(const q in s.team) if(s.players[q]) n[s.team[q]]++; s.team[p]=n.indexOf(Math.min(...n)); s.pos[p]=s.team[p]*10; s.trav[p]=0; s.pts[p]=0; s.order.push(p); }
+function sync(s,start){ // take in late arrivals (on the first house, with 0 points), drop people who left
+  for(const p of ids(s)) if(!(p in s.pos)){ const n=[0,0,0,0]; for(const q in s.team) if(s.players[q]) n[s.team[q]]++; s.team[p]=n.indexOf(Math.min(...n)); s.pos[p]=start?s.team[p]*10:0; s.trav[p]=0; s.pts[p]=0; s.order.push(p); }
   s.rules=s.rules.filter(r=>s.players[r.by]);
   if(s.card&&s.card.opp&&!s.players[s.card.opp]) s.card.opp=null;
   if(s.order.some(p=>!s.players[p])){
@@ -189,6 +339,7 @@ function open(s,p,rand){
     else if(k==='chaos'){ const q=D.chaos[draw(s,k,D.chaos.length,rand)]; c.kind=q[0]; c.text=q[1]; c.x=q[3]||null; }
     else { const q=D[k][draw(s,k,D[k].length,rand)]; c.kind=k==='duel'?'duel':'do'; c.text=q[0]; c.secs=q[1]; }
   }
+  if(V[h[0]]) c.text=c.text.replace('{v}',V[h[0]][draw(s,'h:'+h[0],V[h[0]].length,rand)]);
   if(c.x==='mystery'){
     const q=[['shield','A shield. Use it to dodge one card later.'],['plus3','3 points, just like that.'],['again','Roll again!'],['give','Hand out 2 sips to anyone you like.'],['fwd3','Jump 3 spaces.']][Math.floor(rand()*5)];
     c.x=q[0]; c.text=q[1];
@@ -214,11 +365,11 @@ function finish(s,p,lines,sip,now,again){
 const list = (s,a) => { const n=a.map(p=>nm(s,p)); return n.length<2?n.join(''):n.slice(0,-1).join(', ')+' and '+n[n.length-1]; };
 
 function apply(s0,a,me,rand,now){
-  const s=clone(s0), t=a.type, isHost=!!s.local||(s.ah?a.admin===true:me===host(s)), cur=s.order&&s.order[s.cur], mine=me===cur||!!s.local||!!(a.cover&&isHost), c=s.card;
+  const s=clone(s0), t=a.type, isHost=!!s.local||(s.ah?a.admin===true:me===host(s)), cur=s.order&&s.order[s.cur], mine=me===cur||!!s.local||(s.cover===s.turn&&isHost), c=s.card;
   if(t==='join'){
     const name=String(a.name||'').trim().slice(0,14); if(!name) return null;
     if(!s.players[me]&&ids(s).length>=seats(s)) return null;
-    s.players[me]={name,ch:(a.ch|0)&15,at:s.players[me]?s.players[me].at:now}; return s;
+    s.players[me]={name,ch:(a.ch|0)&15,at:s.players[me]?s.players[me].at:now,v:2}; return s;
   }
   if(t==='vote'){ if(!c||!s.players[me]) return null; s.votes[me]={turn:s.turn,v:a.v}; return s; }
   if(t==='max'){ const n=a.n|0; if(!isHost||n<2||n>LIMIT||n<ids(s).length) return null; s.max=n; return s; }
@@ -226,21 +377,22 @@ function apply(s0,a,me,rand,now){
   if(t==='remove'){ if(!isHost) return null; delete s.players[a.pid]; if(s.star===a.pid) s.star=null; if(s.order) sync(s); if(s.order&&!s.order.length) return Object.assign(fresh(),{local:s.local,ah:s.ah,max:s.max}); return s; }
   if(t==='star'){ if(!isHost) return null; s.star=s.star===a.pid?null:a.pid; return s; }
   if(t==='mins'){ if(!isHost) return null; s.mins=a.mins|0; return s; }
-  if(t==='lobby'){ if(!isHost) return null; const f=fresh(); return Object.assign(f,{players:s.players,mins:s.mins,star:s.star,host:s.host,local:s.local,ah:s.ah,max:s.max}); }
+  if(t==='lobby'){ if(!isHost) return null; const f=fresh(); return Object.assign(f,{seen:s.seen||{},players:s.players,mins:s.mins,star:s.star,host:s.host,local:s.local,ah:s.ah,max:s.max}); }
   if(t==='start'){
     if(!isHost||ids(s).length<2||s.phase==='roll'||s.phase==='card') return null;
-    Object.assign(s,{phase:'roll',team:{},pos:{},trav:{},pts:{},order:[],cur:0,dir:1,turn:now,done:0,rules:[],missions:{},shield:{},seen:{},card:null,last:null,move:null,votes:{},ends:s.mins?now+s.mins*6e4:0});
-    sync(s); // people join the teams in turn, so the turn order already alternates between teams
+    Object.assign(s,{phase:'roll',team:{},pos:{},trav:{},pts:{},order:[],cur:0,dir:1,turn:now,done:0,rules:[],missions:{},shield:{},seen:s.seen||{},card:null,last:null,move:null,votes:{},ends:s.mins?now+s.mins*6e4:0});
+    sync(s,true); // people join the teams in turn, so the turn order already alternates between teams
     return s;
   }
   if(!s.order) return null;
   sync(s);
   if(t==='end'){ if(!isHost) return null; s.phase='over'; s.card=null; return s; }
-  if(t==='pass'){ if(a.turn!=null&&a.turn!==s.turn) return null; if(s.phase==='over'||!s.players[me]&&!isHost) return null; finish(s,cur,[nm(s,cur)+' is away, so we move on.'],[],now); return s; }
+  if(t==='pass'){ if(a.turn!=null&&a.turn!==s.turn) return null; if(s.phase==='over'||!s.players[me]&&!isHost) return null; if(a.auto){ s.away=s.away||{}; s.away[cur]=1; } finish(s,cur,[nm(s,cur)+(a.auto?' is disconnected':' is away')+', so we skip this turn. No penalty.'],[],now); return s; }
+  if(t==='cover'){ if(!isHost||s.phase==='over') return null; s.cover=s.turn; return s; }
   if(!mine||s.phase==='over') return null;
   if(t==='claim'){ if(!s.missions[cur]) return null; s.pts[cur]+=3; delete s.missions[cur]; s.said={id:(s.said?s.said.id:0)+1,text:nm(s,cur)+' finished a secret mission. 3 points!'}; return s; }
   if(t==='roll'){
-    if(s.phase!=='roll') return null;
+    if(s.phase!=='roll') return null; if(s.away&&s.cover!==s.turn) delete s.away[cur];
     const d=[1+Math.floor(rand()*6),1+Math.floor(rand()*6)], from=s.pos[cur], lap=go(s,cur,d[0]+d[1]);
     s.move={id:s.turn,pid:cur,from,n:d[0]+d[1],dice:d,lap:!!lap}; s.votes={}; open(s,cur,rand); return s;
   }
@@ -250,8 +402,7 @@ function apply(s0,a,me,rand,now){
   if(t==='skip'){
     if(c.kind==='fx'||c.kind==='auto') return null;
     if(a.how==='shield'){ if(!s.shield[cur]) return null; s.shield[cur]--; finish(s,cur,[N+' used a shield.'],[],now); }
-    else if(a.how==='back'){ go(s,cur,-2); finish(s,cur,[N+' passed and moved back 2.'],[],now); }
-    else finish(s,cur,[N+' passed. 2 sips.'],[cur],now);
+    else finish(s,cur,[N+' did not do it. 1 sip.'],[cur],now);
     return s;
   }
   if(t==='opp'){ if(c.kind!=='duel') return null; if(!a.pid){ c.opp=null; return s; } if(!s.players[a.pid]||a.pid===cur) return null; c.opp=a.pid; return s; }
@@ -328,6 +479,6 @@ function apply(s0,a,me,rand,now){
   }
   return null;
 }
-const api={H,D,CARDS,TEAMS,MAX,LIMIT,seats,fresh,ids,host,ranked,tidy,apply,clone};
+const api={H,D,V,CARDS,TEAMS,MAX,LIMIT,seats,fresh,ids,host,ranked,tidy,apply,clone};
 if(typeof module!=='undefined') module.exports=api; else root.G=api;
 })(typeof window!=='undefined'?window:globalThis);

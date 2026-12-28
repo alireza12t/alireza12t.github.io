@@ -59,7 +59,7 @@ dialog>.card{padding:0}
 .mid .who{width:clamp(64px,19vw,130px);height:clamp(64px,19vw,130px);animation:bob 1.5s ease-in-out infinite}
 .mid p{font-size:clamp(18px,4.6vw,26px);font-weight:600;line-height:1.1}
 .tok{position:absolute;width:8.2%;height:8.2%;margin:-4.1% 0 0 -4.1%;transition:left .17s linear,top .17s linear;z-index:2;pointer-events:none;filter:drop-shadow(0 2px 0 rgba(43,15,31,.35))}
-.tok.hop svg{animation:hop .17s ease-out}.tok.now{z-index:4;width:10.5%;height:10.5%;margin:-5.2% 0 0 -5.2%}@keyframes hop{50%{transform:translateY(-55%) scale(1.12)}}
+.tok.off{opacity:.38}.tok.hop svg{animation:hop .17s ease-out}.tok.now{z-index:4;width:10.5%;height:10.5%;margin:-5.2% 0 0 -5.2%}@keyframes hop{50%{transform:translateY(-55%) scale(1.12)}}
 .dice{display:flex;gap:18px;perspective:500px;--d:clamp(38px,11vw,62px);height:var(--d)}
 .die{width:var(--d);height:var(--d);position:relative;transform-style:preserve-3d;transition:transform .95s cubic-bezier(.2,.9,.3,1.12)}
 .die div{position:absolute;inset:0;background:#fff;border:2px solid #2b0f1f;border-radius:20%;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:14%;backface-visibility:hidden}
@@ -88,5 +88,5 @@ dialog{border:0;border-radius:24px;background:var(--pa);color:var(--ink);width:m
 <main id="app"><div class="join"><div><h1>Drinking Monopoly</h1><p>Setting up the table…</p></div></div></main>
 <div id="net" class="card" role="status" hidden>Reconnecting… your game is safe.</div><div id="over"></div><div id="fx"></div><div id="toast" role="status" hidden></div>
 <dialog id="dlg"></dialog>
-<script src="mqtt.min.js?v=3526461169"></script><script src="qrcode.js?v=3526461169"></script><script src="sync.js?v=3526461169"></script><script src="logic.js?v=3526461169"></script><script src="app.js?v=3526461169"></script>
+<script src="mqtt.min.js?v=1470589186"></script><script src="qrcode.js?v=1470589186"></script><script src="sync.js?v=1470589186"></script><script src="logic.js?v=1470589186"></script><script src="app.js?v=1470589186"></script>
 </body></html>

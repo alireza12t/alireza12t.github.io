@@ -32,14 +32,20 @@ let draft={name:'',ch:Math.floor(Math.random()*16)}, peek=null, timer=null, bloc
 let room=null,adminKey=null,adminHash=null,wantMax=G.MAX; // room = the key in the guest link; adminKey only ever appears in the admin link
 const local=()=>mode==='local';
 function compose(){return G.tidy(Object.assign({},G.fresh(),game||{},local()?{}:{players,votes}))}
-let cover=0; // the admin can play one turn for someone whose phone died
-const mineNow=s=>local()||s.order[s.cur]===me||cover===s.turn&&boss(s);
+// the admin can play one turn for someone whose phone died (s.cover)
+const mineNow=s=>local()||s.order[s.cur]===me||s.cover===s.turn&&boss(s);
+// a player counts as disconnected after 22 seconds without a sign of life; players on an old copy of the page never do
+const OFF=22, GRACE={roll:40,again:8,card:90}, here=p=>local()||!db||!db.age||p===me||!players[p]||players[p].v!==2||db.age(p)<OFF;
+// people looking at "this table is full" say so in their heartbeat, so the admin can let them in with one tap
+const isFull=s=>G.ids(s).length>=G.seats(s), waiting=s=>local()||!db||!db.heard||!isFull(s)?0:db.heard().filter(k=>k.startsWith('wait-')&&!s.players[k.slice(5)]&&db.age(k)<OFF).length;
+const letIn=s=>{ const n=isAdmin()?waiting(s):0,to=Math.min(G.LIMIT,G.seats(s)+n); return n?`<section class="card stack"><h2>${n===1?'Someone is':n+' people are'} waiting to join</h2>${to>G.seats(s)?B('max',to-G.seats(s)===1?'Add a seat':`Add ${to-G.seats(s)} seats`,`data-n="${to}"`):`<p>${G.LIMIT} players is the most this game can take.</p>`}</section>`:'' };
+const myBeat=()=>{ const s=S0; return players[me]?me:(s&&!isAdmin()&&isFull(s)?'wait-':'watch-')+me };
 const isAdmin=()=>!!adminHash&&(!game||game.ah===adminHash), boss=s=>local()||(s.ah?isAdmin():G.host(s)===me);
 const base=()=>location.origin+location.pathname, guestLink=()=>base()+'#'+room, adminLink=()=>base()+'#'+room+'-'+adminKey;
 const strip=s=>{const g={...s};delete g.players;delete g.votes;return g};
 const fail=e=>{ if(e&&e.code==='invalid_argument'){blocked=true;render()} toast(e&&e.code==='invalid_argument'?'This link lets you watch, not play. Ask the host to invite you as an Editor.':'That did not go through. Try again.')};
 function send(a){
-  if(busy) return; if(isAdmin()) a.admin=true; const s=compose(); if(cover&&cover===s.turn) a.cover=true;
+  if(busy) return; if(isAdmin()) a.admin=true; const s=compose();
   if(WEB&&!local()&&!db.up()){ toast('Reconnecting… try again in a moment.'); return; }
   const n=G.apply(s,a,local()?(a.as||me):me,Math.random,Date.now());
   if(!n){ if(a.type==='join') toast(G.ids(s).length>=G.seats(s)?'The table is full.':'Type a name first.'); return; }
@@ -62,6 +68,7 @@ async function boot(){
     const k=room; mode='wait'; if(adminKey){ store.set('dm-admin-'+k,adminKey); adminHash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('admin '+adminKey)))].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24) }
     if(store.get('dm-room')!==k){ store.set('dm-room',k); store.set('dm-mode',null) }
     db=dmSync(k,window.DM_RELAYS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt']);
+    db.beat(myBeat);
     let off; db.onLink(()=>{ clearTimeout(off); if(db.up()) $('#net').hidden=true; else off=setTimeout(()=>{ $('#net').hidden=mode!=='db' },2500) });
   }
   const saved=store.get('dm-local');
@@ -73,7 +80,7 @@ async function boot(){
   const dead=()=>{clearTimeout(late);toast('Connection lost. Reload the page to get back in.')};
   const all=q=>Object.fromEntries(q.docs.map(d=>[d.id,d.data()]));
   db.doc('game/state').onSnapshot(d=>{ if(mode!=='db')return; if(!d.metadata.fromCache){live.g=true;clearTimeout(late)} game=d.exists?d.data():null; if(!game&&live.g&&adminHash){ game={...strip(G.fresh()),ah:adminHash,max:wantMax}; queue=queue.then(()=>db.doc('game/state').set(game)).catch(fail) } update() },dead);
-  db.collection('players').onSnapshot(q=>{ if(mode!=='db')return; if(!q.metadata.fromCache)live.p=true; players=all(q); update() },dead);
+  db.collection('players').onSnapshot(q=>{ if(mode!=='db')return; if(!q.metadata.fromCache)live.p=true; players=all(q); if(live.p&&players[me]&&players[me].v!==2){ players={...players,[me]:{...players[me],v:2}}; const d=players[me]; queue=queue.then(()=>db.doc('players/'+me).set(d)).catch(fail) } update() },dead);
   db.collection('votes').onSnapshot(q=>{ if(mode!=='db')return; votes=all(q); update() },dead);
 }
 function openLocal(){ mode='local'; store.set('dm-mode','local'); let g=null; try{g=JSON.parse(store.get('dm-local'))}catch{} game=g||Object.assign(G.fresh(),{local:true}); update(); }
@@ -99,7 +106,7 @@ function place(now){
   b.querySelectorAll('.tok').forEach(t=>{ if(!S0.players[t.dataset.p]) t.remove() });
   for(const c in g) g[c].forEach((p,i)=>{ let t=b.querySelector(`[data-p="${CSS.escape(p)}"]`); if(!t){ t=document.createElement('i'); t.className='tok'; t.dataset.p=p; b.append(t) }
     const pl=S0.players[p],k=pl.ch+'|'+(S0.star===p); if(t.dataset.k!==k){t.dataset.k=k;t.innerHTML=chr(pl.ch,S0.star===p)}
-    const [x,y]=pt(+c),n=g[c].length,a=i/n*6.283,r=n>1?(+c%10?2.1:3.2):0; t.style.left=x+Math.cos(a)*r+'%'; t.style.top=y+Math.sin(a)*r+'%'; t.classList.toggle('now',p===now) });
+    const [x,y]=pt(+c),n=g[c].length,a=i/n*6.283,r=n>1?(+c%10?2.1:3.2):0; t.style.left=x+Math.cos(a)*r+'%'; t.style.top=y+Math.sin(a)*r+'%'; t.classList.toggle('now',p===now); t.classList.toggle('off',!here(p)) });
   b.querySelectorAll('.cell').forEach((e,i)=>e.classList.toggle('on',!!S0.card&&!anim&&S0.card.house===i));
 }
 async function playMove(m){
@@ -125,7 +132,7 @@ const back=s=>`<details class="card" id="back"><summary>Already playing? Get you
 function joinScreen(s){
   const n=G.ids(s);
   if(mode==='none'||blocked) return `<div class="join"><div>${parade()}<h1>Drinking Monopoly</h1></div><div class="card stack"><h2>${blocked?'You can watch, not play':'Shared play is not open for you yet'}</h2><p>${blocked?'Ask the host to invite you as an Editor, then reload.':'To play on your own phone, sign in to Claude and open the invitation from the host. Or gather round one phone and pass it along.'}</p><button class="go" data-a="local">Play on one phone</button></div></div>`;
-  return `<div class="join"><div>${parade()}<h1>Drinking Monopoly</h1><p>40 houses, ${G.CARDS} cards, up to ${G.seats(s)} friends. Any drink counts, water too.</p></div><div class="stack">${n.length<G.seats(s)||editing&&s.players[me]?form(s):`<div class="card"><h2>This table is full</h2><p>All ${G.seats(s)} seats are taken. Ask the admin to add one.</p></div>`}${n.length?back(s):''}</div></div>`;
+  return `<div class="join"><div>${parade()}<h1>Drinking Monopoly</h1><p>40 houses, ${G.CARDS} cards, up to ${G.seats(s)} friends. Any drink counts, water too.</p></div><div class="stack">${s.order&&s.phase!=='over'&&n.length<G.seats(s)&&!s.players[me]?`<div class="card"><h2>The game is on, jump in!</h2><p>You start on the first square with 0 points, and your turn comes round with everyone else's.</p></div>`:''}${n.length<G.seats(s)||editing&&s.players[me]?form(s):`<div class="card"><h2>This table is full</h2><p>All ${G.seats(s)} seats are taken. ${G.seats(s)<G.LIMIT?'The admin can add one with a tap. Keep this page open and it lets you in.':`${G.LIMIT} is the most this game can take.`}</p></div>`}${n.length?back(s):''}</div></div>`;
 }
 const step=(n,min)=>`<div class="step" role="group" aria-label="Number of players"><button type="button" class="alt" data-a="max" data-n="${n-1}" aria-label="One fewer" ${n<=min?'disabled':''}>−</button><b>${n}</b><button type="button" class="alt" data-a="max" data-n="${n+1}" aria-label="One more" ${n>=G.LIMIT?'disabled':''}>+</button></div>`;
 const newRoom=()=>`<div class="join"><div>${parade()}<h1>Drinking Monopoly</h1><p>40 houses, ${G.CARDS} cards, one phone each. Any drink counts, water too.</p></div><div class="stack"><section class="card stack"><h2>How many players?</h2>${step(wantMax,2)}<button class="go" data-a="create">Create the room</button><p class="dim">You'll be the admin, and get one link for your friends and one just for you.</p></section><button type="button" data-a="local">Play on one phone instead</button></div></div>`;
@@ -134,10 +141,10 @@ function lobby(s){
   const n=G.ids(s),h=boss(s),sit=local()||!s.players[me],at={};
   const g=n.map((p,z)=>{const q=s.players[p],k=z%4,i=at[k]=(at[k]||0)+1,c=Math.ceil((n.length-k)/4),f=c>1?18+64*(i-1)/(c-1):50;const xy=[[10,f],[f,10],[90,f],[f,90]][k];return `<div class="guest" style="left:${xy[0]}%;top:${xy[1]}%"><i style="animation-delay:${-i*.3}s">${chr(q.ch,s.star===p)}</i><em>${esc(q.name)}</em></div>`}).join('');
   return `<div class="lobby">${local()&&!n.length?`<div>${parade()}<h1>Drinking Monopoly</h1><p>40 houses, ${G.CARDS} cards, up to ${G.MAX} friends. Add everyone here, then pass this screen around. Any drink counts, water too.</p></div>`:!n.length?`<div>${parade()}<h1>Your room is ready</h1><p>Send the link to your friends, then take your own seat.</p></div>`:`<div class="table"><div class="top"><b>${n.length}</b>of ${G.seats(s)} seated</div>${g}</div>`}<div class="stack">
-  ${adminCard(s)}${sit&&n.length<G.seats(s)?form(s):''}${sit&&!local()&&n.length?back(s):''}${h&&(n.length>1||n.length&&local())?`<div class="card stack"><button class="go" data-a="start" ${n.length<2?'disabled':''}>${n.length<2?'Waiting for one more':'Start the game'}</button><p>How long do you want to play?</p><div class="pick">${[[30,'30 min'],[60,'1 hour'],[90,'1.5 hours'],[0,'No limit']].map(([m,t])=>`<button type="button" data-a="mins" data-m="${m}" style="padding-left:12px" aria-pressed="${s.mins===m}">${t}</button>`).join('')}</div>${n.length?`<p>Is it someone's birthday? Tap to crown them.</p><div class="pick">${n.map(p=>who(s,p,s.star===p,'star')).join('')}</div>`:''}</div>`:local()||h&&sit?'':h?`<p>You're in. The start button shows up when the first friend joins.</p>`:`<div class="card"><h2>You're in!</h2><p>${s.ah?'The admin':esc(s.players[G.host(s)]?.name)} starts the game when everyone is seated.</p></div>`}
+  ${letIn(s)}${adminCard(s)}${sit&&n.length<G.seats(s)?form(s):''}${sit&&!local()&&n.length?back(s):''}${h&&(n.length>1||n.length&&local())?`<div class="card stack"><button class="go" data-a="start" ${n.length<2?'disabled':''}>${n.length<2?'Waiting for one more':'Start the game'}</button><p>How long do you want to play?</p><div class="pick">${[[30,'30 min'],[60,'1 hour'],[90,'1.5 hours'],[0,'No limit']].map(([m,t])=>`<button type="button" data-a="mins" data-m="${m}" style="padding-left:12px" aria-pressed="${s.mins===m}">${t}</button>`).join('')}</div>${n.length?`<p>Is it someone's birthday? Tap to crown them.</p><div class="pick">${n.map(p=>who(s,p,s.star===p,'star')).join('')}</div>`:''}</div>`:local()||h&&sit?'':h?`<p>You're in. The start button shows up when the first friend joins.</p>`:`<div class="card"><h2>You're in!</h2><p>${s.ah?'The admin':esc(s.players[G.host(s)]?.name)} starts the game when everyone is seated.</p></div>`}
   ${sit?'':`<button type="button" class="alt" data-a="edit">Change my name, drink or seat</button>${WEB&&!isAdmin()?'<button type="button" class="alt" data-a="invite">Show the QR code to join</button>':''}`}</div></div>`;
 }
-function ranks(s){ const r=G.ranked(s),m=Math.max(1,...r.map(p=>s.pts[p]||0)); return `<ol class="rank">${r.map(p=>`<li><i>${chr(s.players[p].ch,s.star===p)}</i><span style="--w:${(s.pts[p]||0)/m*100}%">${esc(s.players[p].name)}</span><b>${s.pts[p]||0}</b></li>`).join('')}</ol>` }
+function ranks(s){ const r=G.ranked(s),m=Math.max(1,...r.map(p=>s.pts[p]||0)); return `<ol class="rank">${r.map(p=>`<li><i>${chr(s.players[p].ch,s.star===p)}</i><span style="--w:${(s.pts[p]||0)/m*100}%">${esc(s.players[p].name)}${here(p)?'':' <small>(disconnected)</small>'}</span><b>${s.pts[p]||0}</b></li>`).join('')}</ol>` }
 const B=(a,t,x='',c='go')=>`<button type="button" class="${c}" data-a="${a}" ${x}>${t}</button>`;
 function cardHTML(s){
   const c=s.card,cur=s.order[s.cur],mine=mineNow(s),N=esc(s.players[cur]?.name),others=G.ids(s).filter(p=>p!==cur); let u='';
@@ -157,7 +164,7 @@ function cardHTML(s){
   } else u=`<p class="dim">${c.kind==='duel'&&c.opp?N+' against '+esc(s.players[c.opp]?.name):c.kind==='mission'?'What could it be?':N+' has the buttons for this one.'}</p>`;
   if(c.kind==='side') u+=`<div class="teams">${[0,1,2,3].map(k=>[k,G.ids(s).filter(p=>s.team[p]===k)]).filter(x=>x[1].length).map(([k,l])=>`<${mine?'button type="button" data-a="side" data-side="'+k+'"':'div'} style="--c:${TCOL[k]}"><b>${G.TEAMS[k]}</b>${l.map(p=>p===me&&!local()?'you':esc(s.players[p].name)).join(', ')}</${mine?'button':'div'}>`).join('')}</div>`;
   const t=c.secs?`<div class="time" id="time" hidden><i></i></div>${mine&&!c.timer?B('timer',`Start ${c.secs} seconds`,'','alt'):''}`:'';
-  const sk=mine&&!['fx','auto'].includes(c.kind)?`<div class="row small"><button type="button" data-a="skip" data-how="sip">Pass, 2 sips</button><button type="button" data-a="skip" data-how="back">Pass, back 2 spaces</button>${s.shield[cur]?'<button type="button" data-a="skip" data-how="shield">Use shield</button>':''}</div>`:'';
+  const sk=mine&&!['fx','auto'].includes(c.kind)?`<div class="row small"><button type="button" class="alt" data-a="skip" data-how="sip">Didn't do it, 1 sip</button>${s.shield[cur]?'<button type="button" data-a="skip" data-how="shield">Use shield</button>':''}</div>`:'';
   return `<section class="card play" style="--k:${COL[c.cat]}"><div class="tag"><i>${ICON[c.cat]}</i>${esc(c.title)}</div><p class="t">${esc(c.text)}</p>${t}${u}${sk}</section>`;
 }
 function gameScreen(s){
@@ -169,7 +176,10 @@ function gameScreen(s){
   if(anim) h=`<section class="card"><h2>${esc(p.name)} rolled ${s.move.dice[0]+s.move.dice[1]}</h2></section>`;
   else if(s.phase==='card') h=cardHTML(s);
   else h=(l?`<section class="card said">${l.lines.map(x=>`<p>${esc(x)}</p>`).join('')}</section>`:'')+(mine?B('roll',local()?`Roll for ${esc(p.name)}`:'Roll the dice'):`<section class="card"><h2>${esc(p.name)} is up</h2><p class="dim">${next===me?'You are next.':`Then ${esc(s.players[next]?.name)}.`}</p></section>`)+(mine&&s.missions[cur]?`<details class="card" id="cl"><summary>${local()?esc(p.name)+"'s":'Your'} secret mission</summary><p>${esc(s.missions[cur])}</p>${B('claim','I pulled it off, 3 points','','go alt')}</details>`:'');
-  if(waited===s.turn&&!mine) h+=(boss(s)?B('cover',`Play this turn for ${esc(p.name)}`):'')+B('pass',`${esc(p.name)} is away, skip them`,'','go alt');
+  const gone=!mine&&!here(cur)&&s.cover!==s.turn;
+  if(gone) h=`<section class="card"><h2>${esc(p.name)} is disconnected</h2><p id="cd">Their turn will be skipped, with no penalty.</p></section>`+(s.phase==='card'?h:'');
+  if((waited===s.turn||gone)&&!mine) h+=(boss(s)?B('cover',`Play this turn for ${esc(p.name)}`):'')+B('pass',`Skip ${esc(p.name)} now, no penalty`,'','go alt');
+  h=letIn(s)+h;
   if(s.rules.length) h+=`<section class="card"><ul class="rules">${s.rules.map(r=>`<li>${esc(r.text)} <span class="dim small">${esc(s.players[r.by]?.name||'')}</span></li>`).join('')}</ul></section>`;
   if(!local()&&s.team[me]!=null) h+=`<p class="mine" style="--c:${TCOL[s.team[me]]}">You're on team ${G.TEAMS[s.team[me]]}</p>`;
   h+=`<details class="card" id="sc" ${innerWidth>859?'open':''}><summary>Scores${s.ends?`, last roll at ${new Date(s.ends).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}`:''}</summary>${ranks(s)}</details>`;
@@ -188,9 +198,11 @@ function render(){
   if(s.phase==='over'){ put(app,overScreen(s)); return; }
   gameScreen(s);
 }
+let crowd=null; // who was playing at the last look
 function update(){
   const s=S0=compose(), play=s.order&&(local()||s.players[me]||isAdmin());
-  if(!play||s.phase==='lobby'){ shownMove=shownLast=null; render(); return; }
+  if(!play||s.phase==='lobby'){ shownMove=shownLast=crowd=null; render(); return; }
+  const here_=G.ids(s); if(crowd&&s.phase!=='over') here_.filter(p=>!crowd.includes(p)&&p!==me).forEach(p=>toast(s.players[p].name+' joined the game!')); crowd=here_;
   if(anim) return;
   const m=s.move; if(shownMove===null) shownMove=m?m.id:0; // first look: no replay
   if(shownLast===null) shownLast=s.last?s.last.id:0; if(shownSaid===null) shownSaid=s.said?s.said.id:0;
@@ -201,10 +213,22 @@ function update(){
   if(s.phase==='over'&&shownTurn!=='over'){ shownTurn='over'; burst(140); tune([523,659,784,1047]); }
   else if(s.phase==='roll'&&shownTurn!==s.turn){ shownTurn=s.turn; if(!local()&&s.order[s.cur]===me){ tune([659,784]); try{navigator.vibrate&&navigator.vibrate([80,60,80])}catch{} } }
   // once everyone has voted, the player whose turn it is reveals
-  if(!local()&&s.phase==='card'&&s.card&&['most','ab','never','guess'].includes(s.card.kind)&&s.order[s.cur]===me&&G.ids(s).every(p=>s.votes[p]&&s.votes[p].turn===s.turn)){ const t=s.turn; setTimeout(()=>{ if(S0.turn===t&&S0.phase==='card') send({type:'reveal'}) },700); }
+  if(!local()&&s.phase==='card'&&s.card&&['most','ab','never','guess'].includes(s.card.kind)&&s.order[s.cur]===me&&G.ids(s).filter(here).every(p=>s.votes[p]&&s.votes[p].turn===s.turn)){ const t=s.turn; setTimeout(()=>{ if(S0.turn===t&&S0.phase==='card') send({type:'reveal'}) },700); }
 }
 // a phone that dropped out must not hold up the table: after 40 seconds anyone can skip that turn
 let since={}; setInterval(()=>{ if(local()||!S0||!['roll','card'].includes(S0.phase)||anim) return; const k=JSON.stringify([S0.turn,S0.phase,S0.card&&[S0.card.opp,S0.card.timer]]),lim=S0.phase==='roll'?4e4:12e4; if(since.k!==k){ since={k,t:Date.now()}; waited=0 } else if(Date.now()-since.t>lim&&waited!==S0.turn){ waited=S0.turn; render() } },1000);
+// disconnected players are skipped without anyone tapping. A short wait first, so a locked phone or a weak signal doesn't cost a turn.
+let known='',t0=Date.now(),seenTurn={}; setInterval(()=>{
+  if(local()||mode!=='db'||!S0||!db.age||anim) return;
+  const on=G.ids(S0).filter(here); const now_=on.join()+'/'+waiting(S0); if(now_!==known){ known=now_; render() }
+  if(!S0.order||!['roll','card'].includes(S0.phase)) return;
+  const k=S0.turn+S0.phase, now=Date.now(); if(seenTurn.k!==k) seenTurn={k,t:now};
+  const cur=S0.order[S0.cur]; if(here(cur)||S0.cover===S0.turn) return;
+  const g=S0.phase==='card'?GRACE.card:S0.away&&S0.away[cur]?GRACE.again:GRACE.roll, from=Math.max(seenTurn.t,now-db.age(cur)*1000,t0), left=Math.ceil(g-(now-from)/1000), e=$('#cd');
+  if(e) e.textContent=left>0?`Their turn is skipped in ${left} seconds, with no penalty.`:'Skipping…';
+  // only a phone that is surely online itself may do it, and they take turns so it happens once
+  if(db.up()&&db.age(myBeat())<15&&left<=-1.5*Math.max(0,on.indexOf(me))) send({type:'pass',turn:S0.turn,auto:true});
+},1000);
 // keep the screen on while playing, where the browser allows it
 let lock; const awake=async()=>{ try{ if(!document.hidden&&(!lock||lock.released)) lock=await navigator.wakeLock?.request('screen') }catch{} }; addEventListener('click',awake); document.addEventListener('visibilitychange',()=>lock&&awake());
 setInterval(()=>{ const e=$('#time'); if(!e||!timer) return; const f=Math.max(0,1-(Date.now()-timer.t)/timer.s/1000); e.hidden=false; e.firstChild.style.width=f*100+'%'; if(!f&&!timer.done){timer.done=1;tune([784,392]);toast("Time's up!")} },100);
@@ -226,18 +250,18 @@ document.addEventListener('click',e=>{
   if(d.a==='invite'){ invite(); return } if(d.a==='local'){ openLocal(); return } if(d.a==='edit'){ editing=true; const p=S0.players[me]; draft={name:p.name,ch:p.ch}; render(); $('#nm').value=p.name; return }
   if(d.a==='claimseat'){ ask('Are you '+esc(S0.players[d.pid].name)+'?',()=>{ me=d.pid; store.set('dm-me',me); editing=false; update() }); return }
   const a={type:d.a}; if(d.a==='vote') a.v=d.pid; else if(d.pid) a.pid=d.pid; if(d.side) a.side=+d.side; if(d.m) a.mins=+d.m; if(d.n) a.n=+d.n; if(d.how) a.how=d.how;
-  if(d.a==='cover'){ cover=S0.turn; render(); return } if(d.a==='pass') a.turn=S0.turn;
+  if(d.a==='pass') a.turn=S0.turn;
   if(d.a==='rule'){ a.text=$('#rl').value; if(!a.text.trim()){ $('#rl').focus(); return } }
   beep(500,.05); send(a); if(d.a==='max'&&$('#dlg').open){ $('#dlg').querySelector('.card').outerHTML=adminCard(compose()) }
 });
 $('#menu').onclick=()=>{ const s=compose(),d=$('#dlg'),h=boss(s),on=s.phase==='roll'||s.phase==='card',in_=local()||s.players[me],cur=s.order&&s.players[s.order[s.cur]];
-  const it=[]; if(on&&(in_||h)&&cur) it.push([`Skip ${esc(cur.name)}, they are away`,()=>send({type:'pass',turn:s.turn})]); if(on&&h&&!local()&&cur&&!mineNow(s)) it.push([`Play this turn for ${esc(cur.name)}`,()=>{ cover=s.turn; render() }]); if(in_&&!h&&!s.ah) it.push(['Make me the host',()=>send({type:'host'})]);
+  const it=[]; if(on&&(in_||h)&&cur) it.push([`Skip ${esc(cur.name)}, they are away`,()=>send({type:'pass',turn:s.turn})]); if(on&&h&&!local()&&cur&&!mineNow(s)) it.push([`Play this turn for ${esc(cur.name)}`,()=>send({type:'cover'})]); if(in_&&!h&&!s.ah) it.push(['Make me the host',()=>send({type:'host'})]);
   it.push([sound?'Turn sound off':'Turn sound on',()=>{ sound=!sound; store.set('dm-snd',sound?'1':'0') }]);
   if(WEB&&isAdmin()){ it.push(['Room, player count and links',()=>{ d.innerHTML=adminCard(compose())+'<button class="go" id="n" style="margin-top:12px">Close</button>'; $('#n').onclick=()=>d.close(); d.showModal() }]); if(!s.players[me]) it.push(['Take a seat myself',()=>{editing=true;render()}]); }
   if(h&&on) it.push(['End the game now',()=>ask('End the game and show the winner?',()=>send({type:'end'}))]); if(h&&s.phase!=='lobby') it.push(['Back to the table, reset scores',()=>ask('Reset everything?',()=>send({type:'lobby'}))]);
   if(h&&G.ids(s).length) it.push(['Remove a player',()=>{ d.innerHTML=`<div class="stack"><h2>Who is leaving?</h2><div class="pick">${G.ids(s).map(p=>`<button type="button" data-out="${esc(p)}"><i>${chr(s.players[p].ch)}</i>${esc(s.players[p].name)}</button>`).join('')}</div><button class="alt" id="n">Cancel</button></div>`; d.showModal(); $('#n').onclick=()=>d.close(); d.querySelectorAll('[data-out]').forEach(b=>b.onclick=()=>{d.close();send({type:'remove',pid:b.dataset.out})}) }]);
   if(local()&&SHARED) it.push(['Leave one-phone mode',()=>{ store.set('dm-mode',null); location.reload() }]);
-  d.innerHTML=`<div class="stack"><h2>How it works</h2><p>Roll, land, do what the card says. Do it for points, or pass with 2 sips or 2 spaces back. Any drink counts, and nobody has to do a card they don't like. A lap is worth 3 points.</p>${it.map((x,i)=>`<button type="button" class="alt" data-i="${i}">${x[0]}</button>`).join('')}<button class="go" id="n">Close</button></div>`;
+  d.innerHTML=`<div class="stack"><h2>How it works</h2><p>Roll, land, do what the card says. Do it for points, or skip it and take 1 sip. Any drink counts, and nobody has to do a card they don't like. If you lose your connection, you stay on the board and your turn is skipped with no penalty. A lap is worth 3 points.</p>${it.map((x,i)=>`<button type="button" class="alt" data-i="${i}">${x[0]}</button>`).join('')}<button class="go" id="n">Close</button></div>`;
   $('#n').onclick=()=>d.close(); d.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{d.close();it[b.dataset.i][1]()}); d.showModal(); };
 function invite(){ const d=$('#dlg'),u=guestLink(),q=qrcode(0,'M'); q.addData(u); q.make(); const n=q.getModuleCount(); let p=''; for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))p+=`M${x} ${y}h1v1h-1z`;
   d.innerHTML=`<div class="stack"><h2>Scan to join</h2><svg viewBox="-3 -3 ${n+6} ${n+6}" shape-rendering="crispEdges" style="background:#fff;border-radius:16px" role="img" aria-label="QR code for this table"><path d="${p}" fill="#2b0f1f"/></svg><button class="go" id="y">Copy the link</button><button class="alt" id="n">Close</button></div>`;
