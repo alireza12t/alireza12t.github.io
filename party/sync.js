@@ -22,7 +22,9 @@ window.dmSync=function(key,relays){
       c.on('close',()=>{ l.up=false; onLink() }); c.on('error',()=>{});
       c.on('message',async(t,m)=>{ const p=t.slice(base.length); try{
         const d=JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:m.slice(0,12),additionalData:te.encode(p)},aes,m.slice(12))));
-        if(newer(d,l.seen[p])) l.seen[p]=d; if(newer(d,docs[p])){ docs[p]=d; soon() } }catch{} });
+        if(newer(d,l.seen[p])) l.seen[p]=d; if(newer(d,docs[p])){ docs[p]=d; soon() }
+        // a phone may reach only one of the relays, so phones that reach both pass messages across
+        setTimeout(async()=>{ for(const o of links) if(o!==l&&o.up&&o.c.connected&&docs[p]&&newer(docs[p],o.seen[p])) o.c.publish(base+p,await pack(p),{qos:1,retain:true}) },400+Math.random()*1200); }catch{} });
     });
     return l;
   });
