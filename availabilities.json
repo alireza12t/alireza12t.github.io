@@ -37,16 +37,6 @@
   },
   "blockedSlots": [
     {
-      "date": "2026-12-28",
-      "start": "00:00",
-      "end": "23:59"
-    },
-    {
-      "date": "2026-12-28",
-      "start": "06:00",
-      "end": "08:30"
-    },
-    {
       "date": "2026-12-29",
       "start": "22:45",
       "end": "23:59"
@@ -205,9 +195,14 @@
       "date": "2027-01-26",
       "start": "00:00",
       "end": "23:59"
+    },
+    {
+      "date": "2027-01-27",
+      "start": "06:00",
+      "end": "08:30"
     }
   ],
   "maxBookingDaysAhead": 30,
   "contactEmail": "alireza.toghiani@icloud.com",
-  "lastUpdated": "2026-12-28T21:29:58.916621+00:00"
+  "lastUpdated": "2026-12-29T18:50:28.110068+00:00"
 }
