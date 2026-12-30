@@ -11,3 +11,8 @@ exclude:
   - README.md
   - DESIGN.md
   - tests
+
+  # The running dashboard is off for now, not deleted. To bring it back, remove
+  # this line, show the refresh button in personal/index.html again, and enable
+  # the "Update Running Dashboard" workflow in the Actions tab.
+  - misfit
