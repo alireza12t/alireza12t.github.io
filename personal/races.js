@@ -2,23 +2,25 @@
 (function races() {
     const $ = id => document.getElementById(id);
     const date = s => new Intl.DateTimeFormat('en-CA', { dateStyle: 'long', timeZone: 'UTC' }).format(Date.parse(s));
+    const dist = r => r.distance_label || `${r.distance_km} km`;
+    const time = r => r.finish_time?.replace(/^0/, '');
     const finished = r => r.status === 'completed' || r.finish_time;
 
     function draw(data) {
         const all = [...(data.upcoming || []), ...(data.completed || [])].sort((a, b) => b.date.localeCompare(a.date));
         const [latest, ...older] = all;
         if (!latest) return;
-        const facts = [['Finish time', latest.finish_time?.replace(/^0/, '')], ['Pace', latest.pace], ['Overall', latest.overall_place], [latest.age_group || 'Category', latest.age_group_place]].filter(f => f[1]);
+        const facts = [['Finish time', time(latest)], ['Pace', latest.pace], ['Overall', latest.overall_place], [latest.age_group || 'Category', latest.age_group_place]].filter(f => f[1]);
         $('race-latest').className = 'cv-block';
         $('race-latest').innerHTML = `
-            <div><h2>${esc(latest.name)}</h2><p class="muted">${esc(date(latest.date))}, ${esc(latest.location)}, ${esc(latest.distance_km)} km</p></div>
+            <div><h2>${esc(latest.name)}</h2><p class="muted">${esc(date(latest.date))}, ${esc(latest.location)}, ${esc(dist(latest))}</p></div>
             <div class="stack">
                 ${finished(latest) ? `<dl class="facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : '<p class="lead">Coming up.</p>'}
                 ${latest.notes ? `<p>${esc(latest.notes)}</p>` : ''}
                 ${latest.results_url ? `<a class="more-link" href="${esc(latest.results_url)}" target="_blank" rel="noopener">Official results</a>` : ''}
             </div>`;
         $('race-history').hidden = !older.length;
-        $('race-list').innerHTML = older.map(r => `<li><strong>${esc(r.name)}</strong><span>${esc(r.distance_km)} km, ${esc(r.location)}</span><span class="when">${esc(r.finish_time || date(r.date))}</span></li>`).join('');
+        $('race-list').innerHTML = older.map(r => `<li><strong>${esc(r.name)}</strong><span>${esc(dist(r))}, ${esc(r.location)}</span><span class="when">${esc(time(r) || date(r.date))}</span></li>`).join('');
     }
 
     const load = () => fetch('/personal/races.json?t=' + Date.now()).then(r => r.json()).then(draw).catch(err => console.error('Could not load races.json', err));
