@@ -140,4 +140,4 @@ Junior iOS Engineer, internship. Sep 2019 to Mar 2020. Tehran, Iran.
 
 ## Optional
 
-- [Personal](https://alireza12t.github.io/personal/): runs with MISFITRUNCLUB. First marathon in Toronto in May 2026. Next is a first HYROX race in Vancouver on December 19, 2026.
+- [Personal](https://alireza12t.github.io/personal/): First marathon in Toronto in May 2026. Next is a first HYROX race in Vancouver on December 19, 2026.
