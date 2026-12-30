@@ -200,9 +200,14 @@
       "date": "2027-01-27",
       "start": "06:00",
       "end": "08:30"
+    },
+    {
+      "date": "2027-01-28",
+      "start": "18:00",
+      "end": "20:30"
     }
   ],
   "maxBookingDaysAhead": 30,
   "contactEmail": "alireza.toghiani@icloud.com",
-  "lastUpdated": "2026-12-29T18:50:28.110068+00:00"
+  "lastUpdated": "2026-12-30T18:26:57.565880+00:00"
 }
