@@ -3,13 +3,15 @@
 
 Credentials (in priority order):
   1. Env vars: STRAVA_CLIENT_ID, STRAVA_CLIENT_SECRET, STRAVA_REFRESH_TOKEN
-  2. ~/.strava/token.json (local dev / after strava_oauth.py)
+  2. ~/.strava/token.json (local dev / after strava_oauth.py), plus STRAVA_CLIENT_SECRET
+     in the environment when the saved token has expired
 """
 
 import json
 import math
 import os
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone, timedelta
@@ -18,7 +20,7 @@ from pathlib import Path
 TOKEN_PATH = Path.home() / ".strava" / "token.json"
 # Allow override via env vars (used in GitHub Actions)
 CLIENT_ID     = os.environ.get("STRAVA_CLIENT_ID",     "229846")
-CLIENT_SECRET = os.environ.get("STRAVA_CLIENT_SECRET", "9b99e83f0c7545621c433575a2ba2e7f85516040")
+CLIENT_SECRET = os.environ.get("STRAVA_CLIENT_SECRET")  # never hardcode: this repo is public
 
 # ── helpers ──────────────────────────────────────────────────────────────────
 
@@ -32,6 +34,8 @@ def load_token():
 
     # refresh if expired (or always, when coming from env)
     if data["expires_at"] < time.time() + 60:
+        if not CLIENT_SECRET:
+            raise SystemExit("Set STRAVA_CLIENT_SECRET first (from https://www.strava.com/settings/api).")
         payload = urllib.parse.urlencode({
             "client_id": CLIENT_ID,
             "client_secret": CLIENT_SECRET,
@@ -39,8 +43,13 @@ def load_token():
             "grant_type": "refresh_token",
         }).encode()
         req = urllib.request.Request("https://www.strava.com/oauth/token", data=payload, method="POST")
-        with urllib.request.urlopen(req) as r:
-            data = json.loads(r.read())
+        try:
+            with urllib.request.urlopen(req) as r:
+                data = json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            # Strava's body names the bad credential: "Application" means the client
+            # ID or secret, "RefreshToken" means the refresh token.
+            raise SystemExit(f"Strava login failed ({e.code}): {e.read().decode(errors='replace')}")
         if not env_refresh:
             TOKEN_PATH.write_text(json.dumps(data, indent=2))
     return data["access_token"]

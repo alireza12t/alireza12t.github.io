@@ -22,7 +22,7 @@ Personal running dashboard that lives at `alireza12t.github.io/misfit/` (passwor
    cd .run-tools
    python analyse_runs.py
    ```
-   Reads credentials from `~/.strava/token.json` (created by `strava_oauth.py`).
+   Reads the token from `~/.strava/token.json` (created by `strava_oauth.py`). Set `STRAVA_CLIENT_SECRET` in your shell too, it's needed when the token has expired.
 
 ## GitHub Secrets required
 
